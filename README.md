@@ -8,7 +8,7 @@ TechHub Naija is a Nigerian technology retail and solutions hub for individuals,
 - Product details, category/search navigation and customer shopping cart.
 - Customer registration, email/password sign-in, session persistence and password reset with Supabase Auth.
 - 61 catalogue items across laptops, phones, computers, cameras, networking, audio, tablets, gaming, accessories and live-streaming equipment.
-- 15 listings currently have indicative Nigerian-market prices in NGN; the remaining listings are clearly marked as not yet price-verified.
+- 33 listings currently have indicative Nigerian-market prices in NGN; the remaining 28 are marked as not yet price-verified. Product notes identify condition, configuration differences and stock checks where relevant.
 - Customer checkout and server-side order creation through a Supabase Edge Function.\n- Supabase Postgres tables for products, profiles, carts, orders and contact messages.
 - Row Level Security (RLS) to isolate customer profiles, carts and orders.
 - Animated in-page loading states and a canvas-driven favicon spinner for Supabase requests.
