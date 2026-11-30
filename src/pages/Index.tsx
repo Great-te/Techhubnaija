@@ -11,7 +11,7 @@ import { useSearchParams } from "react-router-dom";
 
 const Index = () => {
   const { products, loading: productsLoading } = useManagedProducts();
-  const dynamicCategories = dynamicCategories.map((category) => ({ ...category, count: products.filter((product) => product.category === category.id).length }));
+  const dynamicCategories = categories.map((category) => ({ ...category, count: products.filter((product) => product.category === category.id).length }));
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [sortOrder, setSortOrder] = useState<string>("featured");
   const [currentPage, setCurrentPage] = useState(1);
@@ -123,7 +123,7 @@ const Index = () => {
             >
               All Products
             </Button>
-            {categories.map((category) => (
+            {dynamicCategories.map((category) => (
               <Button
                 key={category.id}
                 variant={selectedCategory === category.id ? "default" : "outline"}
