@@ -70,6 +70,12 @@ const ProductCard = ({
             <img 
               src={image} 
               alt={name}
+              onError={(event) => {
+                const img = event.currentTarget;
+                if (img.dataset.fallbackApplied) return;
+                img.dataset.fallbackApplied = "true";
+                img.src = "/placeholder.svg";
+              }}
               className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
             />
             

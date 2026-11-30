@@ -6,39 +6,49 @@ export default function NavigationProgress() {
   const location = useLocation();
   const [active, setActive] = useState(false);
   const timerRef = useRef<number | undefined>(undefined);
+  const previousLocationKey = useRef(location.key);
 
-  const activateProgress = useCallback(() => {
-    setActive(true);
-    startTabSpinner();
-
+  const finishProgress = useCallback(() => {
     if (timerRef.current !== undefined) {
       window.clearTimeout(timerRef.current);
-    }
-
-    timerRef.current = window.setTimeout(() => {
-      setActive(false);
-      stopTabSpinner();
       timerRef.current = undefined;
-    }, 1800);
+    }
+    setActive(false);
+    stopTabSpinner();
   }, []);
+
+  const activateProgress = useCallback((duration = 650) => {
+    setActive(true);
+    startTabSpinner();
+    if (timerRef.current !== undefined) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(finishProgress, duration);
+  }, [finishProgress]);
 
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [location.pathname]);
 
-  // Start on every route change and every user click anywhere in the app,
-  // including category filters and controls that do not change the URL.
+  // Only react to real SPA location changes; do not show a spinner on every mount.
   useEffect(() => {
-    activateProgress();
-  }, [location.pathname, location.search, location.hash, activateProgress]);
+    if (previousLocationKey.current === location.key) return;
+    previousLocationKey.current = location.key;
+    activateProgress(300);
+  }, [location.key, activateProgress]);
+
+  // If the document is still loading on first mount, stop exactly on window load.
+  useEffect(() => {
+    if (document.readyState === "complete") return;
+    activateProgress(10000);
+    const handleLoad = () => finishProgress();
+    window.addEventListener("load", handleLoad, { once: true });
+    return () => window.removeEventListener("load", handleLoad);
+  }, [activateProgress, finishProgress]);
 
   useEffect(() => {
-    // Start immediately on mouse, touch, pen, and keyboard activation.
-    const handlePointerDown = () => activateProgress();
+    const handlePointerDown = () => activateProgress(650);
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Enter" || event.key === " ") activateProgress();
+      if (!event.repeat && (event.key === "Enter" || event.key === " ")) activateProgress(650);
     };
-
     document.addEventListener("pointerdown", handlePointerDown, true);
     document.addEventListener("keydown", handleKeyDown, true);
     return () => {
@@ -47,13 +57,9 @@ export default function NavigationProgress() {
     };
   }, [activateProgress]);
 
-  useEffect(() => {
-    return () => {
-      if (timerRef.current !== undefined) {
-        window.clearTimeout(timerRef.current);
-      }
-      stopTabSpinner();
-    };
+  useEffect(() => () => {
+    if (timerRef.current !== undefined) window.clearTimeout(timerRef.current);
+    stopTabSpinner();
   }, []);
 
   return (

@@ -90,6 +90,12 @@ const ProductDetail = () => {
               <img
                 src={activeImage}
                 alt={`${product.name} product view ${selectedImage + 1}`}
+                onError={(event) => {
+                  const img = event.currentTarget;
+                  if (img.dataset.fallbackApplied) return;
+                  img.dataset.fallbackApplied = "true";
+                  img.src = "/placeholder.svg";
+                }}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -110,6 +116,12 @@ const ProductDetail = () => {
                     <img
                       src={image}
                       alt={`${product.name} gallery view ${index + 1}`}
+                      onError={(event) => {
+                        const img = event.currentTarget;
+                        if (img.dataset.fallbackApplied) return;
+                        img.dataset.fallbackApplied = "true";
+                        img.src = "/placeholder.svg";
+                      }}
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />
