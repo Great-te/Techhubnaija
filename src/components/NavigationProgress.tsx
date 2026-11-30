@@ -26,27 +26,17 @@ export default function NavigationProgress() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [location.pathname]);
 
-  // Route changes and in-page actions both activate the loading indicators.
+  // Start on every route change and every user click anywhere in the app,
+  // including category filters and controls that do not change the URL.
   useEffect(() => {
     activateProgress();
   }, [location.pathname, location.search, location.hash, activateProgress]);
 
   useEffect(() => {
-    const handleActionClick = (event: MouseEvent) => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
+    const handleDocumentClick = () => activateProgress();
 
-      const control = target.closest(
-        'a, button, [role="button"], select, input[type="submit"], input[type="button"]'
-      );
-      if (!control || control.getAttribute("aria-disabled") === "true") return;
-      if (control instanceof HTMLButtonElement && control.disabled) return;
-
-      activateProgress();
-    };
-
-    document.addEventListener("click", handleActionClick, true);
-    return () => document.removeEventListener("click", handleActionClick, true);
+    document.addEventListener("click", handleDocumentClick, true);
+    return () => document.removeEventListener("click", handleDocumentClick, true);
   }, [activateProgress]);
 
   useEffect(() => {
