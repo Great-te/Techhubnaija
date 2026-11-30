@@ -61,8 +61,15 @@ Deno.serve(async (req) => {
     } = emailData;
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    // Always return production email links to the official TechHub Naija domain.
+    // Never let a Vercel preview URL become the post-confirmation destination.
+    const productionSiteUrl = "https://techhubnaija.vercel.app";
+    const redirectTarget =
+      email_action_type === "recovery"
+        ? `${productionSiteUrl}/reset-password`
+        : productionSiteUrl;
     const actionUrl =
-      `${supabaseUrl}/auth/v1/verify?token=${token_hash}&type=${email_action_type}&redirect_to=${encodeURIComponent(redirect_to ?? "")}`;
+      `${supabaseUrl}/auth/v1/verify?token=${encodeURIComponent(token_hash ?? "")}&type=${encodeURIComponent(email_action_type ?? "signup")}&redirect_to=${encodeURIComponent(redirectTarget)}`;
 
     const subject =
       email_action_type === "recovery"
