@@ -612,7 +612,6 @@ const catalogueProducts: Product[] = [
     badge: "Pro Tablet",
     inStock: true,
     category: "tablets",
-    priceNote: "Legacy listing — request a current supplier quote before purchase.",
     brand: "Apple",
     description: "Ultimate tablet for professionals with M2 chip and stunning XDR display.",
     specifications: ["M2 chip", "256GB storage", "12.9-inch Liquid Retina XDR", "Apple Pencil 2 support", "Thunderbolt connectivity"]
