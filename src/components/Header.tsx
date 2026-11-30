@@ -42,7 +42,7 @@ const Header = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
             <img 
-              src="/lovable-uploads/d7f9ae98-f4a1-4d06-a817-8cbc162336ec.png" 
+              src="/favicon.svg" 
               alt="TechHub Naija Logo" 
               className="w-8 h-8"
             />
