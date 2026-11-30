@@ -3,7 +3,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Star, ShoppingCart } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
-import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
@@ -40,7 +39,6 @@ const ProductCard = ({
   description
 }: ProductCardProps) => {
   const { addToCart } = useCart();
-  const { user } = useAuth();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const discount = originalPrice && price > 0 ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
@@ -50,16 +48,6 @@ const ProductCard = ({
       navigate(`/product/${id}`);
       return;
     }
-    if (!user) {
-      toast({
-        title: "Create an account or sign in",
-        description: "Sign in first and we will return you to your cart.",
-        variant: "destructive"
-      });
-      navigate("/auth?redirect=/cart");
-      return;
-    }
-    
     setLoading(true);
     try {
       await addToCart(id);
