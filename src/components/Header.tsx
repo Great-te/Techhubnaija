@@ -11,7 +11,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const CATEGORY_LINKS = [
   { id: "laptops", label: "Laptops" },
-  { id: "phones", label: "Phones" },
+  { id: "phones", label: "iPhones" },
+  { id: "android-phones", label: "Android Phones" },
   { id: "televisions", label: "Televisions" },
   { id: "appliances", label: "Home Appliances" },
   { id: "solar", label: "Solar & Power" },
