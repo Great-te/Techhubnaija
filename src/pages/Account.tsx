@@ -30,7 +30,7 @@ const Account = () => {
     const load = async () => {
       setLoading(true);
       const [profileResult, orderResult] = await Promise.all([
-        supabase.from("profiles").select("full_name,email,phone,address,avatar_url").eq("user_id", user.id).maybeSingle(),
+        supabase.from("profiles").select("full_name,email,phone,address,avatar_url").eq("id", user.id).maybeSingle(),
         supabase.from("orders").select("id,order_number,status,payment_status,total_amount,currency,created_at,tracking_number,shipping_carrier,shipped_at,delivered_at,order_items,shipping_address").eq("user_id", user.id).order("created_at", { ascending: false }),
       ]);
       if (profileResult.error) toast({ title: "Could not load profile", description: profileResult.error.message, variant: "destructive" });
@@ -48,7 +48,7 @@ const Account = () => {
 
   const saveProfile = async (event: FormEvent) => {
     event.preventDefault(); setSaving(true);
-    const { error } = await supabase.from("profiles").upsert({ user_id: user.id, full_name: profile.full_name.trim(), email: user.email || profile.email, phone: profile.phone.trim(), address: profile.address.trim(), avatar_url: profile.avatar_url }, { onConflict: "user_id" });
+    const { error } = await supabase.from("profiles").upsert({ id: user.id, full_name: profile.full_name.trim(), email: user.email || profile.email, phone: profile.phone.trim(), address: profile.address.trim(), avatar_url: profile.avatar_url }, { onConflict: "id" });
     if (error) toast({ title: "Profile update failed", description: error.message, variant: "destructive" });
     else {
       await supabase.auth.updateUser({ data: { full_name: profile.full_name.trim() } });
@@ -70,7 +70,7 @@ const Account = () => {
       const { data } = supabase.storage.from("profile-avatars").getPublicUrl(path);
       const avatarUrl = `${data.publicUrl}?v=${Date.now()}`;
       setProfile(p => ({ ...p, avatar_url: avatarUrl }));
-      const { error } = await supabase.from("profiles").upsert({ user_id: user.id, avatar_url: avatarUrl, email: user.email || "" }, { onConflict: "user_id" });
+      const { error } = await supabase.from("profiles").upsert({ id: user.id, avatar_url: avatarUrl, email: user.email || "" }, { onConflict: "id" });
       if (error) toast({ title: "Photo uploaded, profile not saved", description: error.message, variant: "destructive" });
       else toast({ title: "Profile photo updated" });
     }
