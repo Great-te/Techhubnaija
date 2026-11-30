@@ -119,3 +119,10 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
   }
 }
+
+/* Animated underline for links and navigation items. */
+a:not([class*="no-underline"]) { text-decoration-color: transparent; text-underline-offset: 5px; transition: color 180ms ease, text-decoration-color 180ms ease; }
+a:not([class*="no-underline"]):hover, a:not([class*="no-underline"]):focus-visible { text-decoration-line: underline; text-decoration-color: hsl(var(--primary)); }
+button, [role="button"] { transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease; }
+button:active, [role="button"]:active { transform: translateY(1px); }
+::selection { background: hsl(var(--primary) / 0.2); }
