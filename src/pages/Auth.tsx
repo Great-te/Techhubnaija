@@ -61,10 +61,14 @@ const Auth = () => {
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <div className="w-10 h-10 bg-gradient-to-r from-primary to-accent rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold">T</span>
-            </div>
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <img
+              src="/favicon.svg?v=3"
+              alt="TechHub Naija logo"
+              className="h-11 w-11 rounded-xl object-contain"
+              width={44}
+              height={44}
+            />
             <span className="text-2xl font-bold text-foreground">TechHub Naija</span>
           </div>
           <p className="text-muted-foreground">Welcome to Nigeria's premier tech store</p>
