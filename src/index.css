@@ -134,3 +134,11 @@ button:active, [role="button"]:active { transform: translateY(1px); }
 .navigation-progress-track.is-active .navigation-progress-bar { animation: techhub-progress 700ms ease-in-out forwards; }
 @keyframes techhub-progress { 0% { transform: translateX(-110%); width: 28%; } 55% { width: 48%; } 100% { transform: translateX(310%); width: 28%; } }
 @media (prefers-reduced-motion: reduce) { .navigation-progress-track.is-active .navigation-progress-bar { animation-duration: 1ms; } }
+
+/* Small rotating indicator accompanies the top navigation progress line. */
+.navigation-progress-spinner { position: fixed; top: 9px; right: 12px; z-index: 101; width: 18px; height: 18px; border: 2px solid hsl(var(--primary) / .22); border-top-color: hsl(var(--primary)); border-right-color: #22d3ee; border-radius: 50%; opacity: 0; pointer-events: none; }
+.navigation-progress-track.is-active ~ .navigation-progress-spinner { opacity: 1; }
+.navigation-progress-track.is-active .navigation-progress-spinner { animation: techhub-spinner .7s linear infinite; }
+@keyframes techhub-spinner { to { transform: rotate(360deg); } }
+.navigation-progress-spinner { animation-play-state: paused; }
+.navigation-progress-track.is-active .navigation-progress-spinner { animation-play-state: running; }
