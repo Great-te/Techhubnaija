@@ -69,11 +69,13 @@ const Account = () => {
     else {
       const { data } = supabase.storage.from("profile-avatars").getPublicUrl(path);
       const avatarUrl = `${data.publicUrl}?v=${Date.now()}`;
-      setProfile(p => ({ ...p, avatar_url: avatarUrl }));
-      window.dispatchEvent(new CustomEvent("techhub:profile-avatar-updated", { detail: { avatarUrl } }));
       const { error } = await supabase.from("profiles").upsert({ id: user.id, avatar_url: avatarUrl, email: user.email || "" }, { onConflict: "id" });
       if (error) toast({ title: "Photo uploaded, profile not saved", description: error.message, variant: "destructive" });
-      else toast({ title: "Profile photo updated" });
+      else {
+        setProfile(p => ({ ...p, avatar_url: avatarUrl }));
+        window.dispatchEvent(new CustomEvent("techhub:profile-avatar-updated", { detail: { avatarUrl } }));
+        toast({ title: "Profile photo updated" });
+      }
     }
     setUploading(false); event.target.value = "";
   };
