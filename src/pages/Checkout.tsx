@@ -1,4 +1,4 @@
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,6 +28,13 @@ const Checkout = () => {
     paymentMethod: "pay_on_delivery",
     note: "",
   });
+
+  useEffect(() => {
+    const profileName = user?.user_metadata?.full_name;
+    if (typeof profileName === "string" && profileName.trim()) {
+      setForm(current => ({ ...current, fullName: current.fullName || profileName }));
+    }
+  }, [user]);
 
   const cartProducts = useMemo(() => items.map(item => ({
     ...item,
