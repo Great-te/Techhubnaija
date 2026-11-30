@@ -1,125 +1,130 @@
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Truck, Shield, Headphones, Zap } from "lucide-react";
+import { Truck, ShieldCheck, Headphones, Zap, ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import laptopImage from "@/assets/laptop-gaming.jpg";
+import phoneImage from "@/assets/iphone-latest.jpg";
+import cameraImage from "@/assets/camera-dslr.jpg";
+
+const slides = [
+  {
+    eyebrow: "Power your productivity",
+    title: "Find the right laptop for your next big idea.",
+    description: "Explore laptops and computers for work, study, business, gaming and creative projects.",
+    image: laptopImage,
+    imageAlt: "Gaming and productivity laptop",
+    tag: "Laptops & computers",
+    action: "Explore laptops",
+    category: "laptops",
+    accent: "from-slate-950 via-slate-900 to-blue-950",
+  },
+  {
+    eyebrow: "Everyday tech, elevated",
+    title: "Your next smartphone is waiting.",
+    description: "Discover smartphones, tablets and essential accessories for the way you live and work.",
+    image: phoneImage,
+    imageAlt: "Modern smartphone",
+    tag: "Phones & accessories",
+    action: "Shop smartphones",
+    category: "phones",
+    accent: "from-zinc-950 via-slate-900 to-violet-950",
+  },
+  {
+    eyebrow: "Create without limits",
+    title: "Build your studio. Capture every moment.",
+    description: "Shop cameras and creator equipment for photography, streaming, podcasting and production.",
+    image: cameraImage,
+    imageAlt: "Professional DSLR camera",
+    tag: "Cameras & creator gear",
+    action: "Explore cameras",
+    category: "cameras",
+    accent: "from-neutral-950 via-stone-900 to-amber-950",
+  },
+];
 
 const HeroSection = () => {
   const navigate = useNavigate();
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const slide = slides[activeSlide];
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % slides.length);
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  const goTo = (index: number) => setActiveSlide((index + slides.length) % slides.length);
+
   return (
-    <section className="bg-gradient-to-br from-primary/5 via-background to-accent/5 py-12 lg:py-20">
-      <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
-          <div className="space-y-8">
-            <div className="space-y-4">
-              <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/20">
-                New arrivals across technology categories
-              </Badge>
-              <h1 className="text-4xl lg:text-6xl font-bold text-foreground leading-tight">
-                Tech That 
-                <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent"> Powers</span>
-                <br />Your Dreams
-              </h1>
-              <p className="text-lg text-muted-foreground max-w-md">
-                TechHub Naija is a technology retail and solutions hub. We source laptops, phones, computers, networking gear and professional studio equipment, and help customers choose the right products for work, business and content creation.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button 
-                size="lg" 
-                className="text-base px-8"
-                onClick={() => navigate("/?category=all#products")}
-              >
-                Shop Now
-                <Zap className="ml-2 w-4 h-4" />
+    <section className="bg-background">
+      <div
+        className="relative isolate overflow-hidden bg-slate-950 text-white"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        aria-roledescription="carousel"
+        aria-label="Featured TechHub Naija collections"
+      >
+        <div className={`absolute inset-0 -z-20 bg-gradient-to-br transition-colors duration-700 ${slide.accent}`} />
+        <div className="absolute inset-0 -z-10 opacity-20 [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:42px_42px]" />
+        <div className="container mx-auto grid min-h-[500px] items-center gap-8 px-4 py-12 md:min-h-[540px] md:grid-cols-2 md:py-16">
+          <div key={slide.eyebrow} className="relative z-10 max-w-xl animate-in fade-in slide-in-from-left-4 duration-700">
+            <Badge className="mb-6 border border-white/20 bg-white/10 text-white hover:bg-white/10">
+              {slide.tag}
+            </Badge>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-cyan-200">{slide.eyebrow}</p>
+            <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+              {slide.title}
+            </h1>
+            <p className="mt-6 max-w-lg text-base leading-7 text-slate-200 sm:text-lg">
+              {slide.description}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button size="lg" className="h-12 bg-white px-6 font-semibold text-slate-950 hover:bg-slate-100" onClick={() => navigate(`/?category=${slide.category}#products`)}>
+                {slide.action}<ChevronRight className="ml-2 h-4 w-4" />
               </Button>
-              <Button 
-                variant="outline" 
-                size="lg" 
-                className="text-base px-8"
-                onClick={() => navigate("/?deals=true#products")}
-              >
-                View Deals
+              <Button size="lg" variant="outline" className="h-12 border-white/40 bg-white/5 px-6 text-white hover:bg-white/15 hover:text-white" onClick={() => navigate("/?deals=true#products")}>
+                View deals
               </Button>
             </div>
-
-            {/* Features */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-8">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
-                  <Truck className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <p className="font-medium text-foreground text-sm">Delivery Options</p>
-                  <p className="text-xs text-muted-foreground">Across Nigeria</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center">
-                  <Shield className="w-5 h-5 text-success" />
-                </div>
-                <div>
-                  <p className="font-medium text-foreground text-sm">Warranty</p>
-                  <p className="text-xs text-muted-foreground">Eligible products</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
-                  <Headphones className="w-5 h-5 text-accent" />
-                </div>
-                <div>
-                  <p className="font-medium text-foreground text-sm">Product Support</p>
-                  <p className="text-xs text-muted-foreground">Friendly assistance</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-tech-orange/10 rounded-lg flex items-center justify-center">
-                  <Zap className="w-5 h-5 text-tech-orange" />
-                </div>
-                <div>
-                  <p className="font-medium text-foreground text-sm">Order Support</p>
-                  <p className="text-xs text-muted-foreground">Help with your order</p>
-                </div>
-              </div>
+            <div className="mt-10 flex items-center gap-2" aria-label={`Slide ${activeSlide + 1} of ${slides.length}`}>
+              {slides.map((item, index) => (
+                <button key={item.tag} type="button" onClick={() => goTo(index)} aria-label={`Show slide ${index + 1}: ${item.tag}`} aria-current={activeSlide === index ? "true" : undefined} className={`h-1.5 rounded-full transition-all duration-300 ${activeSlide === index ? "w-10 bg-white" : "w-5 bg-white/40 hover:bg-white/70"}`} />
+              ))}
+              <span className="ml-2 text-xs tabular-nums text-white/70">{String(activeSlide + 1).padStart(2, "0")} / 0{slides.length}</span>
             </div>
           </div>
 
-          {/* Right Content - Hero Image */}
-          <div className="relative">
-            <div className="relative z-10">
-              <img 
-                src={laptopImage} 
-                alt="Premium Gaming Laptop"
-                className="w-full max-w-lg mx-auto rounded-2xl shadow-strong"
-              />
+          <div className="relative mx-auto flex w-full max-w-xl items-center justify-center md:min-h-[390px]">
+            <div className="absolute h-[78%] w-[78%] rounded-full bg-white/10 blur-3xl" />
+            <div key={slide.image} className="relative animate-in zoom-in-95 fade-in duration-700">
+              <img src={slide.image} alt={slide.imageAlt} className="max-h-[360px] w-full rounded-3xl object-contain drop-shadow-[0_28px_45px_rgba(0,0,0,0.45)] md:max-h-[410px]" />
             </div>
-            
-            {/* Floating Cards */}
-            <div className="absolute -top-4 -left-4 bg-card border border-border rounded-xl p-4 shadow-medium z-20">
-              <div className="flex items-center gap-3">
-                <div className="w-3 h-3 bg-success rounded-full animate-pulse"></div>
-                <div>
-                  <p className="text-xs font-medium text-foreground">TechHub Naija</p>
-                  <p className="text-xs text-muted-foreground">Gadgets · IT · Studio gear</p>
-                </div>
-              </div>
+            <div className="absolute bottom-3 left-3 rounded-2xl border border-white/15 bg-black/35 px-4 py-3 shadow-xl backdrop-blur-md sm:bottom-8 sm:left-0">
+              <p className="text-xs text-white/70">Shop with confidence</p>
+              <p className="mt-1 text-sm font-semibold text-white">TechHub Naija</p>
             </div>
-
-            <div className="absolute -bottom-4 -right-4 bg-card border border-border rounded-xl p-4 shadow-medium z-20">
-              <div>
-                <p className="text-xs text-muted-foreground">Looking for the right setup?</p>
-                <p className="text-lg font-bold text-foreground">Talk to our team</p>
-              </div>
+            <div className="absolute right-0 top-4 flex gap-2 sm:right-2">
+              <Button type="button" size="icon" variant="outline" aria-label="Previous banner" onClick={() => goTo(activeSlide - 1)} className="rounded-full border-white/30 bg-black/25 text-white backdrop-blur hover:bg-white/20 hover:text-white">
+                <ArrowLeft className="h-4 w-4" />
+              </Button>
+              <Button type="button" size="icon" variant="outline" aria-label="Next banner" onClick={() => goTo(activeSlide + 1)} className="rounded-full border-white/30 bg-black/25 text-white backdrop-blur hover:bg-white/20 hover:text-white">
+                <ArrowRight className="h-4 w-4" />
+              </Button>
             </div>
-
-            {/* Background Decoration */}
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl -rotate-3 scale-105 -z-10"></div>
           </div>
+        </div>
+      </div>
+
+      <div className="border-b border-border bg-card">
+        <div className="container mx-auto grid grid-cols-2 gap-5 px-4 py-5 sm:grid-cols-4">
+          <div className="flex items-center gap-3"><Truck className="h-5 w-5 shrink-0 text-primary" /><div><p className="text-sm font-semibold text-foreground">Delivery options</p><p className="text-xs text-muted-foreground">Across Nigeria</p></div></div>
+          <div className="flex items-center gap-3"><ShieldCheck className="h-5 w-5 shrink-0 text-primary" /><div><p className="text-sm font-semibold text-foreground">Product assurance</p><p className="text-xs text-muted-foreground">Details confirmed per item</p></div></div>
+          <div className="flex items-center gap-3"><Headphones className="h-5 w-5 shrink-0 text-primary" /><div><p className="text-sm font-semibold text-foreground">Customer support</p><p className="text-xs text-muted-foreground">Help choosing your tech</p></div></div>
+          <div className="flex items-center gap-3"><Zap className="h-5 w-5 shrink-0 text-primary" /><div><p className="text-sm font-semibold text-foreground">Easy browsing</p><p className="text-xs text-muted-foreground">Shop by category</p></div></div>
         </div>
       </div>
     </section>
