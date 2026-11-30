@@ -17,13 +17,18 @@ export default function NavigationProgress() {
       setActive(false);
       stopTabSpinner();
     }, 1400);
-    return () => { window.clearTimeout(timer); stopTabSpinner(); };
+    return () => {
+      window.clearTimeout(timer);
+      stopTabSpinner();
+    };
   }, [location.pathname, location.search, location.hash]);
 
   return (
-    <div className={`navigation-progress-track ${active ? "is-active" : ""}`} aria-hidden="true">
-      <span className="navigation-progress-bar" />
-      <span className="navigation-progress-spinner" />
-    </div>
+    <>
+      <div className={`navigation-progress-track ${active ? "is-active" : ""}`} aria-hidden="true">
+        <span className="navigation-progress-bar" />
+      </div>
+      <div className={`navigation-progress-spinner ${active ? "is-active" : ""}`} aria-hidden="true" />
+    </>
   );
 }
