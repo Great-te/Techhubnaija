@@ -263,12 +263,12 @@ const ProductDetail = () => {
               </p>
               <Button asChild>
                 <a 
-                  href="mailto:greatenterprise05@gmail.com" 
+                  href="https://wa.me/2348165772892" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2"
                 >
-                  Email for Assistance
+                  Chat on WhatsApp
                 </a>
               </Button>
             </CardContent>
