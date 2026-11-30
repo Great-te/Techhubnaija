@@ -52,41 +52,26 @@ const Checkout = () => {
 
     setSubmitting(true);
     try {
-      const orderItems = cartProducts.map(item => ({
-        product_id: item.product!.id,
-        name: item.product!.name,
-        quantity: item.quantity,
-        unit_price: item.product!.price > 0 ? item.product!.price : null,
-        line_total: item.product!.price > 0 ? item.product!.price * item.quantity : null,
-      }));
-
-      const { data, error } = await supabase.from("orders").insert({
-        user_id: user.id,
-        subtotal,
-        shipping_fee: 0,
-        total_amount: subtotal,
-        currency: "NGN",
-        status: needsQuote ? "quote_requested" : "pending",
-        payment_method: form.paymentMethod,
-        payment_status: "unpaid",
-        shipping_address: {
-          full_name: form.fullName.trim(),
-          email: user.email,
-          phone: form.phone.trim(),
-          address: form.address.trim(),
-          city: form.city.trim(),
-          state: form.state.trim(),
-          country: "Nigeria",
+      const { data, error } = await supabase.functions.invoke("place-order", {
+        body: {
+          shippingAddress: {
+            full_name: form.fullName.trim(),
+            phone: form.phone.trim(),
+            address: form.address.trim(),
+            city: form.city.trim(),
+            state: form.state.trim(),
+          },
+          paymentMethod: form.paymentMethod,
+          customerNote: form.note.trim(),
         },
-        order_items: orderItems,
-        customer_note: form.note.trim() || null,
-      }).select("id, order_number, status").single();
+      });
 
       if (error) throw error;
+      if (data?.error) throw new Error(data.error);
       await clearCart();
       toast({
-        title: needsQuote ? "Price confirmation requested" : "Order request received",
-        description: `Reference: ${data.order_number}. Our team will contact you to confirm the order before payment.`,
+        title: data.status === "quote_requested" ? "Price confirmation requested" : "Order request received",
+        description: `Reference: ${data.order_number}. Our team will contact you to confirm availability and the final price before payment.`,
       });
       navigate("/", { replace: true });
     } catch (error) {
