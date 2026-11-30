@@ -2,7 +2,6 @@ import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import ProductCard from "@/components/ProductCard";
 import Footer from "@/components/Footer";
-import FounderProfile from "@/components/FounderProfile";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { products, categories } from "@/data/products";
@@ -67,6 +66,29 @@ const Index = () => {
       
       {/* Hero Section */}
       <HeroSection />
+
+      <section className="border-y border-border bg-background py-12">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto mb-8 max-w-2xl text-center">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">What we do</p>
+            <h2 className="text-3xl font-bold text-foreground">Technology, products and practical support</h2>
+            <p className="mt-3 text-muted-foreground">TechHub Naija helps individuals, businesses and creators access the technology they need — with guidance from selection to setup.</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: "Gadgets & devices", description: "Source laptops, smartphones, tablets, desktop computers and everyday tech accessories." },
+              { title: "IT & networking", description: "Find routers, connectivity equipment, storage, peripherals and essential business technology." },
+              { title: "Studio & livestreaming", description: "Get cameras, microphones, mixers, lighting and equipment for streaming, podcasting and content creation." },
+              { title: "Setup & product guidance", description: "Get help choosing compatible equipment, understanding specifications and arranging setup or support." },
+            ].map((service) => (
+              <article key={service.title} className="rounded-xl border border-border bg-card p-5 transition-all duration-200 hover:-translate-y-1 hover:border-primary/50 hover:shadow-medium">
+                <h3 className="mb-2 font-semibold text-foreground">{service.title}</h3>
+                <p className="text-sm leading-6 text-muted-foreground">{service.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Categories Section */}
       <section className="py-12 bg-muted/20">
@@ -142,7 +164,6 @@ const Index = () => {
         </div>
       </section>
 
-      <FounderProfile />
       <Footer />
     </div>
   );
