@@ -18,7 +18,10 @@ interface ProductCardProps {
   reviews: number;
   badge?: string;
   inStock: boolean;
-  priceNote?: string;\n  brand?: string;\n  category?: string;\n  description?: string;
+  priceNote?: string;
+  brand?: string;
+  category?: string;
+  description?: string;
 }
 
 const ProductCard = ({ 
@@ -31,7 +34,10 @@ const ProductCard = ({
   reviews, 
   badge,
   inStock,
-  priceNote
+  priceNote,
+  brand,
+  category,
+  description
 }: ProductCardProps) => {
   const { addToCart } = useCart();
   const { user } = useAuth();
@@ -96,9 +102,14 @@ const ProductCard = ({
           </div>
 
           <div className="p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+              <span>{brand || "TechHub Naija"}</span>
+              <span className="capitalize">{category?.replace("-", " ")}</span>
+            </div>
             <h3 className="font-semibold text-foreground line-clamp-2 text-sm leading-tight">
               {name}
             </h3>
+            {description && <p className="text-xs leading-5 text-muted-foreground line-clamp-2">{description}</p>}
             
             {/* Rating */}
             {reviews > 0 && <div className="flex items-center gap-1">
