@@ -136,7 +136,7 @@ button:active, [role="button"]:active { transform: translateY(1px); }
 @media (prefers-reduced-motion: reduce) { .navigation-progress-track.is-active .navigation-progress-bar { animation-duration: 1ms; } }
 
 /* Small rotating indicator accompanies the top navigation progress line. */
-.navigation-progress-spinner { position: fixed; top: 9px; right: 12px; z-index: 101; width: 18px; height: 18px; border: 2px solid hsl(var(--primary) / .22); border-top-color: hsl(var(--primary)); border-right-color: #22d3ee; border-radius: 50%; opacity: 0; pointer-events: none; }
+.navigation-progress-spinner { display: block; position: fixed; top: 10px; right: 12px; z-index: 9999; width: 24px; height: 24px; border: 3px solid hsl(var(--primary) / .25); border-top-color: hsl(var(--primary)); border-right-color: #22d3ee; border-radius: 50%; background: hsl(var(--background)); box-shadow: 0 2px 10px hsl(var(--foreground) / .18); opacity: 0; pointer-events: none; }
 .navigation-progress-spinner.is-active { opacity: 1; animation: techhub-spinner .7s linear infinite; }
 @keyframes techhub-spinner { to { transform: rotate(360deg); } }
 .navigation-progress-spinner { animation-play-state: paused; }
