@@ -130,7 +130,7 @@ const ProductDetail = () => {
                   ))}
                 </div>
                 <span className="text-sm text-muted-foreground">
-                  {product.rating} ({product.reviews} reviews)
+                  {product.reviews > 0 ? `${product.rating} (${product.reviews} reviews)` : "New listing — reviews not yet available"}
                 </span>
               </div>
             </div>
@@ -138,8 +138,9 @@ const ProductDetail = () => {
             {/* Price */}
             <div className="space-y-2">
               <div className="text-3xl font-bold text-primary">
-                ₦{product.price.toLocaleString()}
+                {product.price > 0 ? `₦${product.price.toLocaleString()}` : "Request latest price"}
               </div>
+              {product.priceNote && <p className="text-sm text-muted-foreground">{product.priceNote}</p>}
               <p className="text-sm text-muted-foreground">
                 Price includes VAT. Free shipping within Lagos.
               </p>
@@ -149,7 +150,7 @@ const ProductDetail = () => {
             <div className="flex items-center gap-2">
               <div className={`w-2 h-2 rounded-full ${product.inStock ? 'bg-green-500' : 'bg-red-500'}`} />
               <span className={`text-sm ${product.inStock ? 'text-green-600' : 'text-red-600'}`}>
-                {product.inStock ? 'In Stock' : 'Out of Stock'}
+                {product.inStock ? 'Availability confirmed before payment' : 'Currently unavailable'}
               </span>
             </div>
 
@@ -185,7 +186,7 @@ const ProductDetail = () => {
                 disabled={!product.inStock}
               >
                 <ShoppingCart className="w-4 h-4 mr-2" />
-                Add to Cart - ₦{(product.price * quantity).toLocaleString()}
+                {product.price > 0 ? `Add to Cart - ₦${(product.price * quantity).toLocaleString()}` : "Add to Cart — confirm price"}
               </Button>
               
               <div className="flex gap-3">
