@@ -115,7 +115,7 @@ const ProductCard = ({
 
             {/* Price */}
             <div className="flex items-center gap-2">
-              <span className="text-lg font-bold text-foreground">
+              <span className={`font-extrabold text-foreground ${price > 0 ? "text-lg" : "text-xl sm:text-2xl"}`}>
                 {price > 0 ? `₦${price.toLocaleString()}` : "Price on enquiry"}
               </span>
               {price > 0 && originalPrice && (
