@@ -161,7 +161,7 @@ const Cart = () => {
                 
                 <div className="text-center">
                   <p className="text-sm text-muted-foreground">
-                    Secure checkout powered by TechHub Naija
+                    Your order is saved securely. Final price and delivery are confirmed before payment.
                   </p>
                 </div>
               </CardContent>
