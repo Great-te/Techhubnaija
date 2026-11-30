@@ -11,6 +11,8 @@ import { useSearchParams } from "react-router-dom";
 const Index = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [sortOrder, setSortOrder] = useState<string>("featured");
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 24;
   const [searchParams] = useSearchParams();
 
   useEffect(() => {
@@ -30,6 +32,8 @@ const Index = () => {
       });
     }
   }, [searchParams]);
+
+  useEffect(() => { setCurrentPage(1); }, [selectedCategory, searchQuery, sortOrder]);
 
   const selectCategory = (category: string) => {
     setSelectedCategory(category);
@@ -66,7 +70,7 @@ const Index = () => {
     return 0;
   });
 
-  const featuredProducts = products.filter(product => product.price > 0).slice(0, 8);
+  const featuredProducts = products.filter(product => product.price > 0).slice(0, 8);\n  const totalPages = Math.max(1, Math.ceil(sortedProducts.length / pageSize));\n  const pageProducts = sortedProducts.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   return (
     <div className="min-h-screen bg-background">
@@ -176,7 +180,7 @@ const Index = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {sortedProducts.map((product) => (
+            {pageProducts.map((product) => (
               <ProductCard key={product.id} {...product} />
             ))}
           </div>
