@@ -126,3 +126,11 @@ a:not([class*="no-underline"]):hover, a:not([class*="no-underline"]):focus-visib
 button, [role="button"] { transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease; }
 button:active, [role="button"]:active { transform: translateY(1px); }
 ::selection { background: hsl(var(--primary) / 0.2); }
+
+/* Visible page-top progress indicator paired with the animated tab icon. */
+.navigation-progress-track { position: fixed; inset: 0 0 auto; height: 3px; z-index: 100; pointer-events: none; opacity: 0; background: hsl(var(--primary) / 0.12); transition: opacity 120ms ease; }
+.navigation-progress-track.is-active { opacity: 1; }
+.navigation-progress-bar { display: block; width: 35%; height: 100%; border-radius: 0 999px 999px 0; background: linear-gradient(90deg, hsl(var(--primary)), #22d3ee, #8b5cf6); box-shadow: 0 0 12px hsl(var(--primary) / 0.65); transform: translateX(-110%); }
+.navigation-progress-track.is-active .navigation-progress-bar { animation: techhub-progress 700ms ease-in-out forwards; }
+@keyframes techhub-progress { 0% { transform: translateX(-110%); width: 28%; } 55% { width: 48%; } 100% { transform: translateX(310%); width: 28%; } }
+@media (prefers-reduced-motion: reduce) { .navigation-progress-track.is-active .navigation-progress-bar { animation-duration: 1ms; } }
