@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Search, ShoppingCart, User, Menu, X } from "lucide-react";
+import { Search, ShoppingCart, User, Menu, X, ChevronDown } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useCart } from "@/hooks/useCart";
 import { Link, useNavigate } from "react-router-dom";
@@ -10,14 +10,16 @@ import { useState } from "react";
 const CATEGORY_LINKS = [
   { id: "laptops", label: "Laptops" },
   { id: "phones", label: "Phones" },
+  { id: "televisions", label: "Televisions" },
+  { id: "appliances", label: "Home Appliances" },
+  { id: "solar", label: "Solar & Power" },
   { id: "computers", label: "Computers" },
-  { id: "network", label: "Network Equipment" },
+  { id: "network", label: "Networking" },
   { id: "cameras", label: "Cameras" },
-  { id: "streaming", label: "Live Streaming Gear" },
 ];
 
 const Header = () => {
-  const { user, signOut } = useAuth();
+  const { user } = useAuth();
   const { totalItems } = useCart();
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState("");
@@ -37,153 +39,55 @@ const Header = () => {
   };
 
   return (
-    <header className="bg-background border-b border-border sticky top-0 z-50">
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between gap-4">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <img 
-              src="/favicon.svg" 
-              alt="TechHub Naija Logo" 
-              className="w-8 h-8"
-            />
-            <span className="text-xl font-bold text-foreground">TechHub Naija</span>
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
+      <div className="container mx-auto px-4 py-3">
+        <div className="flex items-center justify-between gap-3">
+          <Link to="/" className="flex shrink-0 items-center gap-2">
+            <img src="/favicon.svg" alt="TechHub Naija Logo" className="h-8 w-8" />
+            <span className="text-lg font-bold text-foreground sm:text-xl">TechHub Naija</span>
           </Link>
-
-          {/* Search Bar */}
-          <div className="flex-1 max-w-2xl mx-8">
+          <div className="mx-2 hidden max-w-2xl flex-1 md:block">
             <form onSubmit={handleSearch} className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
-              <Input 
-                placeholder="Search for laptops, phones, cameras..." 
-                className="pl-10 w-full"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input placeholder="Search phones, TVs, solar, refrigerators..." className="w-full pl-10" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
             </form>
           </div>
-
-          {/* Right Actions */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             {user ? (
-              <>
-                <Button variant="ghost" size="sm" onClick={signOut} className="hidden md:flex">
-                  <User className="w-4 h-4 mr-2" />
-                  Sign Out
+              <Link to="/account">
+                <Button variant="ghost" size="sm" className="hidden sm:flex">
+                  <User className="mr-2 h-4 w-4" /> My Account <ChevronDown className="ml-1 h-3 w-3" />
                 </Button>
-                <Link to="/cart">
-                  <Button variant="ghost" size="sm" className="relative">
-                    <ShoppingCart className="w-4 h-4 mr-2" />
-                    Cart
-                    {totalItems > 0 && (
-                      <Badge variant="destructive" className="absolute -top-2 -right-2 px-1 min-w-[20px] h-5">
-                        {totalItems}
-                      </Badge>
-                    )}
-                  </Button>
-                </Link>
-              </>
+                <Button variant="ghost" size="icon" className="sm:hidden" aria-label="My Account"><User className="h-5 w-5" /></Button>
+              </Link>
             ) : (
-              <>
-                <Link to="/auth">
-                  <Button variant="ghost" size="sm" className="hidden md:flex">
-                    <User className="w-4 h-4 mr-2" />
-                    Sign In
-                  </Button>
-                </Link>
-                <Link to="/cart">
-                  <Button variant="ghost" size="sm">
-                    <ShoppingCart className="w-4 h-4 mr-2" />
-                    Cart
-                  </Button>
-                </Link>
-              </>
+              <Link to="/auth"><Button variant="ghost" size="sm"><User className="mr-2 h-4 w-4" />Sign In</Button></Link>
             )}
-            <Button
-              variant="ghost"
-              size="sm"
-              className="md:hidden"
-              aria-label="Toggle menu"
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((o) => !o)}
-            >
-              {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            <Link to="/cart">
+              <Button variant="ghost" size="sm" className="relative">
+                <ShoppingCart className="mr-1 h-4 w-4" />Cart
+                {totalItems > 0 && <Badge variant="destructive" className="absolute -right-2 -top-2 h-5 min-w-[20px] px-1">{totalItems}</Badge>}
+              </Button>
+            </Link>
+            <Button variant="ghost" size="icon" className="md:hidden" aria-label="Toggle menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(o => !o)}>
+              {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </Button>
           </div>
         </div>
-
-        {/* Mobile / Tablet Menu */}
-        {menuOpen && (
-          <nav className="md:hidden mt-4 pt-4 border-t border-border flex flex-col gap-1">
-            {CATEGORY_LINKS.map((c) => (
-              <Button
-                key={c.id}
-                variant="ghost"
-                size="sm"
-                className="justify-start text-muted-foreground hover:text-foreground"
-                onClick={() => handleCategoryClick(c.id)}
-              >
-                {c.label}
-              </Button>
-            ))}
-            <Button
-              variant="ghost"
-              size="sm"
-              className="justify-start text-success hover:text-success/80"
-              onClick={() => {
-                navigate("/?deals=true#products");
-                setMenuOpen(false);
-              }}
-            >
-              Deals
-            </Button>
-            <div className="border-t border-border mt-2 pt-2">
-              {user ? (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="w-full justify-start"
-                  onClick={() => {
-                    signOut();
-                    setMenuOpen(false);
-                  }}
-                >
-                  <User className="w-4 h-4 mr-2" />
-                  Sign Out
-                </Button>
-              ) : (
-                <Link to="/auth" onClick={() => setMenuOpen(false)}>
-                  <Button variant="ghost" size="sm" className="w-full justify-start">
-                    <User className="w-4 h-4 mr-2" />
-                    Sign In
-                  </Button>
-                </Link>
-              )}
-            </div>
-          </nav>
-        )}
-
-        {/* Categories Navigation */}
-        <nav className="hidden md:flex items-center gap-6 mt-4 pt-4 border-t border-border">
-          {CATEGORY_LINKS.map((c) => (
-            <Button
-              key={c.id}
-              variant="ghost"
-              size="sm"
-              className="text-muted-foreground hover:text-foreground"
-              onClick={() => handleCategoryClick(c.id)}
-            >
-              {c.label}
-            </Button>
-          ))}
-          <Button 
-            variant="ghost" 
-            size="sm" 
-            className="text-success hover:text-success/80"
-            onClick={() => navigate("/?deals=true#products")}
-          >
-            Deals
-          </Button>
+        <div className="mt-3 md:hidden">
+          <form onSubmit={handleSearch} className="relative">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input placeholder="Search products..." className="w-full pl-10" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} />
+          </form>
+        </div>
+        {menuOpen && <nav className="mt-3 grid grid-cols-2 gap-1 border-t border-border pt-3 md:hidden">
+          {CATEGORY_LINKS.map(c => <Button key={c.id} variant="ghost" size="sm" className="justify-start" onClick={() => handleCategoryClick(c.id)}>{c.label}</Button>)}
+          <Button variant="ghost" size="sm" className="justify-start text-success" onClick={() => { navigate("/?deals=true#products"); setMenuOpen(false); }}>Deals</Button>
+          {user && <Button variant="ghost" size="sm" className="justify-start" onClick={() => { navigate("/account"); setMenuOpen(false); }}><User className="mr-2 h-4 w-4" />My Account</Button>}
+        </nav>}
+        <nav className="mt-3 hidden items-center gap-1 overflow-x-auto border-t border-border pt-3 md:flex">
+          {CATEGORY_LINKS.map(c => <Button key={c.id} variant="ghost" size="sm" className="shrink-0 text-muted-foreground hover:text-foreground" onClick={() => handleCategoryClick(c.id)}>{c.label}</Button>)}
+          <Button variant="ghost" size="sm" className="shrink-0 text-success" onClick={() => navigate("/?deals=true#products")}>Deals</Button>
         </nav>
       </div>
     </header>
