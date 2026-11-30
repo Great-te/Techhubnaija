@@ -97,6 +97,10 @@ export type Database = {
           status: string
           subtotal: number
           total_amount: number
+          tracking_number: string | null
+          shipping_carrier: string | null
+          shipped_at: string | null
+          delivered_at: string | null
           updated_at: string
           user_id: string
         }
@@ -114,6 +118,10 @@ export type Database = {
           status?: string
           subtotal: number
           total_amount: number
+          tracking_number?: string | null
+          shipping_carrier?: string | null
+          shipped_at?: string | null
+          delivered_at?: string | null
           updated_at?: string
           user_id: string
         }
@@ -131,6 +139,10 @@ export type Database = {
           status?: string
           subtotal?: number
           total_amount?: number
+          tracking_number?: string | null
+          shipping_carrier?: string | null
+          shipped_at?: string | null
+          delivered_at?: string | null
           updated_at?: string
           user_id?: string
         }
