@@ -147,7 +147,7 @@ const Cart = () => {
                 </div>
                 <div className="flex justify-between">
                   <span>Shipping</span>
-                  <span className="text-success">Free</span>
+                  <span className="text-muted-foreground">Confirmed after address review</span>
                 </div>
                 <div className="border-t pt-4">
                   <div className="flex justify-between text-lg font-bold">
