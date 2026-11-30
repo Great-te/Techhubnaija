@@ -18,7 +18,7 @@ interface ProductCardProps {
   reviews: number;
   badge?: string;
   inStock: boolean;
-  priceNote?: string;
+  priceNote?: string;\n  brand?: string;\n  category?: string;\n  description?: string;
 }
 
 const ProductCard = ({ 
@@ -130,7 +130,7 @@ const ProductCard = ({
             {/* Stock Status */}
             <div className="flex items-center justify-between">
               <span className={`text-xs font-medium ${inStock ? 'text-success' : 'text-destructive'}`}>
-                {inStock ? 'Availability confirmed before payment' : 'Currently unavailable'}
+                {inStock ? 'Stock status confirmed when your order is reviewed' : 'Currently unavailable'}
               </span>
             </div>
           </div>
