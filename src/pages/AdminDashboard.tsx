@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
@@ -44,8 +44,6 @@ const AdminDashboard = () => {
   const [saving, setSaving] = useState(false);
   const [slides, setSlides] = useState<HomepageSlide[]>(defaultHomepageSlides);
   const [savingSlides, setSavingSlides] = useState(false);
-  const editorRef = useRef<HTMLFormElement>(null);
-  const [editorFocusKey, setEditorFocusKey] = useState(0);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const loadProducts = useCallback(async () => {
@@ -99,12 +97,6 @@ const AdminDashboard = () => {
     return adminProducts.filter((product) => !query || product.name.toLowerCase().includes(query) || product.category.toLowerCase().includes(query) || (product.brand || "").toLowerCase().includes(query));
   }, [adminProducts, search]);
 
-  useEffect(() => {
-    if (!editorFocusKey) return;
-    const frame = window.requestAnimationFrame(() => editorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
-    return () => window.cancelAnimationFrame(frame);
-  }, [editorFocusKey]);
-
   const beginEdit = (product?: EditableProduct) => {
     const next = product || {
       id: `new-${crypto.randomUUID()}`, name: "", price: 0, image: "", gallery: [],
@@ -113,7 +105,6 @@ const AdminDashboard = () => {
     };
     setSection("products");
     setEditing({ ...next });
-    setEditorFocusKey((value) => value + 1);
     setMainImageFile(null);
     setGalleryFiles([]);
     setGalleryText((next.gallery || []).join("\n"));
@@ -277,7 +268,7 @@ const AdminDashboard = () => {
           <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div><CardTitle>Product catalogue</CardTitle><p className="mt-1 text-sm text-muted-foreground">Edit any listed product or add a new product to the live store.</p></div><Button onClick={() => beginEdit()}><PackagePlus className="mr-2 h-4 w-4" />Add product</Button></CardHeader>
           <CardContent>
             <div className="mb-5 flex flex-col gap-3 sm:flex-row"><div className="relative flex-1"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><Input className="pl-9" placeholder="Search products, brands or categories..." value={search} onChange={(event) => setSearch(event.target.value)} /></div><Button variant="outline" onClick={() => void loadProducts()} disabled={loadingProducts}>{loadingProducts ? <Loader2 className="h-4 w-4 animate-spin" /> : "Refresh catalogue"}</Button></div>
-            {editing && <form ref={editorRef} onSubmit={saveProduct} className="mb-7 scroll-mt-24 space-y-5 rounded-2xl border border-primary/30 bg-primary/5 p-4 sm:p-6">
+            {editing && <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-6" onClick={() => !saving && setEditing(null)}><form onClick={(event) => event.stopPropagation()} onSubmit={saveProduct} className="max-h-[92vh] w-full max-w-3xl space-y-5 overflow-y-auto rounded-2xl border bg-background p-4 shadow-2xl sm:p-6">
               <div className="flex items-center justify-between"><div><h3 className="text-lg font-semibold">{editing.name ? "Edit product" : "Add new product"}</h3><p className="text-xs text-muted-foreground">Changes are saved to the live catalogue database.</p></div><Button type="button" variant="ghost" size="icon" onClick={() => setEditing(null)}><X className="h-4 w-4" /></Button></div>
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-2 md:col-span-2"><Label>Product name *</Label><Input value={editing.name} onChange={(event) => setEditing({ ...editing, name: event.target.value })} required /></div>
@@ -294,7 +285,7 @@ const AdminDashboard = () => {
                 <div className="flex flex-wrap gap-5 md:col-span-2"><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={editing.inStock} onChange={(event) => setEditing({ ...editing, inStock: event.target.checked })} />Available for orders</label><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={editing.isActive} onChange={(event) => setEditing({ ...editing, isActive: event.target.checked })} />Visible on storefront</label></div>
               </div>
               <div className="flex flex-wrap justify-end gap-2"><Button type="button" variant="outline" onClick={() => setEditing(null)}>Cancel</Button><Button type="submit" disabled={saving}>{saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}Save product</Button></div>
-            </form>}
+            </form></div>}
             <div className="space-y-3">{visibleProducts.map((product) => <div key={product.id} className="flex flex-col gap-3 rounded-xl border bg-background p-3 sm:flex-row sm:items-center"><img src={product.image || "/placeholder.svg"} alt={product.name} className="h-20 w-20 rounded-lg bg-muted object-cover" onError={(event) => { event.currentTarget.src = "/placeholder.svg"; }} /><div className="min-w-0 flex-1"><p className="font-semibold">{product.name}</p><p className="text-xs capitalize text-muted-foreground">{product.brand || "Unbranded"} · {product.category}</p><div className="mt-1 flex flex-wrap items-center gap-2"><span className="text-sm font-bold">{money(product.price)}</span><Badge variant={product.isActive ? "default" : "secondary"}>{product.isActive ? "Published" : "Archived"}</Badge>{!product.inStock && <Badge variant="destructive">Out of stock</Badge>}</div></div><div className="flex shrink-0 gap-2"><Button variant="outline" size="sm" onClick={() => beginEdit(product)}><Pencil className="mr-2 h-4 w-4" />Edit</Button><Button variant="destructive" size="sm" onClick={() => void removeProduct(product)} disabled={deletingId === product.id}>{deletingId === product.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="mr-1 h-4 w-4" />}Remove</Button></div></div>)}{!visibleProducts.length && <p className="py-8 text-center text-sm text-muted-foreground">No products match your search.</p>}</div>
           </CardContent>
         </Card>}
