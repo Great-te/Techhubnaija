@@ -70,7 +70,9 @@ const Index = () => {
     return 0;
   });
 
-  const featuredProducts = products.filter(product => product.price > 0).slice(0, 8);\n  const totalPages = Math.max(1, Math.ceil(sortedProducts.length / pageSize));\n  const pageProducts = sortedProducts.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  const featuredProducts = products.filter(product => product.price > 0).slice(0, 8);
+  const totalPages = Math.max(1, Math.ceil(sortedProducts.length / pageSize));
+  const pageProducts = sortedProducts.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   return (
     <div className="min-h-screen bg-background">
