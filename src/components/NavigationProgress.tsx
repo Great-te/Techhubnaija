@@ -23,6 +23,7 @@ export default function NavigationProgress() {
   return (
     <div className={`navigation-progress-track ${active ? "is-active" : ""}`} aria-hidden="true">
       <span className="navigation-progress-bar" />
+      <span className="navigation-progress-spinner" />
     </div>
   );
 }
