@@ -14,6 +14,7 @@ const Index = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 24;
   const [searchParams] = useSearchParams();
+  const searchQuery = searchParams.get("search");
 
   useEffect(() => {
     const categoryParam = searchParams.get("category");
@@ -42,7 +43,6 @@ const Index = () => {
     });
   };
 
-  const searchQuery = searchParams.get("search");
   const showDeals = searchParams.get("deals") === "true";
 
   let filteredProducts = selectedCategory === "all" 
