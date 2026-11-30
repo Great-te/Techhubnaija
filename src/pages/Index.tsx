@@ -184,6 +184,13 @@ const Index = () => {
               <ProductCard key={product.id} {...product} />
             ))}
           </div>
+          {sortedProducts.length > pageSize && (
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <Button variant="outline" disabled={currentPage === 1} onClick={() => setCurrentPage(page => Math.max(1, page - 1))}>Previous</Button>
+              <span className="text-sm text-muted-foreground">Page {currentPage} of {totalPages}</span>
+              <Button variant="outline" disabled={currentPage === totalPages} onClick={() => setCurrentPage(page => Math.min(totalPages, page + 1))}>Next</Button>
+            </div>
+          )}
         </div>
       </section>
 
