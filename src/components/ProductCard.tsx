@@ -53,10 +53,6 @@ const ProductCard = ({
     setLoading(true);
     try {
       await addToCart(id);
-      toast({
-        title: "Added to cart!",
-        description: `${name} has been added to your cart`
-      });
     } catch (error) {
       toast({
         title: "Error",
