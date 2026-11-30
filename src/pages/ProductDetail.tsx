@@ -209,21 +209,21 @@ const ProductDetail = () => {
               <Card>
                 <CardContent className="p-4">
                   <h3 className="font-semibold mb-2">Warranty</h3>
-                  <p className="text-sm text-muted-foreground">1 Year International Warranty</p>
+                  <p className="text-sm text-muted-foreground">Confirm warranty terms with the supplier</p>
                 </CardContent>
               </Card>
 
               <Card>
                 <CardContent className="p-4">
                   <h3 className="font-semibold mb-2">Delivery</h3>
-                  <p className="text-sm text-muted-foreground">Same day delivery in Lagos</p>
+                  <p className="text-sm text-muted-foreground">Delivery fee and timing confirmed after address review</p>
                 </CardContent>
               </Card>
 
               <Card>
                 <CardContent className="p-4">
                   <h3 className="font-semibold mb-2">Payment</h3>
-                  <p className="text-sm text-muted-foreground">Pay on delivery available</p>
+                  <p className="text-sm text-muted-foreground">Pay on delivery where available, or bank transfer after confirmation</p>
                 </CardContent>
               </Card>
             </div>
@@ -239,7 +239,7 @@ const ProductDetail = () => {
               {(product.specifications || [
                 "High Quality Materials",
                 "Latest Technology",
-                "1 Year Warranty",
+                "Warranty terms confirmed with supplier",
                 "Free Technical Support",
                 "Fast Performance"
               ]).map((spec, index) => (
