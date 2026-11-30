@@ -1,73 +1,78 @@
-# Welcome to your Lovable project
+# TechHub Naija
 
-## Project info
+TechHub Naija is an independent Nigerian technology e-commerce storefront built with React, TypeScript, Vite, Tailwind CSS and Supabase.
 
-**URL**: https://lovable.dev/projects/2769ad18-23d8-4fe0-a74d-ed0f29413221
+## Features
 
-## How can I edit this code?
+- Responsive catalogue for laptops, smartphones, computers, cameras, networking devices, audio, tablets, gaming and accessories.
+- Product details, category/search navigation and customer shopping cart.
+- Customer registration, email/password sign-in, session persistence and password reset with Supabase Auth.
+- Supabase Postgres tables for products, profiles, carts, orders and contact messages.
+- Row Level Security (RLS) to isolate customer profiles, carts and orders.
+- Animated in-page loading states and a canvas-driven favicon spinner for Supabase requests.
+- Vercel-ready single-page application routing.
 
-There are several ways of editing your application.
+## Stack
 
-**Use Lovable**
+React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Router and Supabase.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/2769ad18-23d8-4fe0-a74d-ed0f29413221) and start prompting.
+## Local development
 
-Changes made via Lovable will be committed automatically to this repo.
+Requirements: Node.js 20+ and npm.
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+git clone https://github.com/Great-te/Techhubnaija.git
+cd Techhubnaija
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The Vite development server uses port 8080 by default.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Environment variables
 
-**Use GitHub Codespaces**
+The app has the TechHub Naija Supabase URL and browser-safe publishable key as fallbacks. You can override them with:
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```env
+VITE_SUPABASE_URL=https://jqvlukbigjaeqsrgculs.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+```
 
-## What technologies are used for this project?
+Never put a Supabase secret/service-role key in browser code or any `VITE_*` variable.
 
-This project is built with:
+## Database
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+- `products`: catalogue, prices, stock and product metadata.
+- `profiles`: customer profile linked to Supabase Auth.
+- `cart`: per-customer cart items.
+- `orders`: customer order records and item snapshots.
+- `contact_messages`: customer enquiries.
 
-## How can I deploy this project?
+RLS is enabled on every exposed table. Active products are publicly readable; profile, cart and order reads are restricted to the authenticated owner. Contact messages accept validated public inserts.
 
-Simply open [Lovable](https://lovable.dev/projects/2769ad18-23d8-4fe0-a74d-ed0f29413221) and click on Share -> Publish.
+## Checks
 
-## Can I connect a custom domain to my Lovable project?
+```bash
+npm run lint
+npm run build
+npm run preview
+```
 
-Yes, you can!
+## Vercel deployment
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+1. Import this repository into Vercel and select the Vite preset.
+2. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` if overriding the built-in defaults.
+3. Deploy the `main` branch.
+4. In Supabase Authentication URL Configuration, add the production site URL and password-reset route to the allowed redirect URLs.
+5. Configure SMTP/email delivery for customer confirmation and password-reset emails.
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+## Pricing and availability
+
+Device prices and stock can change frequently. Confirm the final price, condition, warranty and availability before payment. Update catalogue records in Supabase `products`; use `price_last_verified_at` and `price_note` to record price freshness.
+
+## Security
+
+- Do not commit local `.env` files.
+- Never expose secret/service-role keys in the browser.
+- Keep RLS enabled and review policies whenever the schema changes.
+- Payment provider credentials belong in server-side secrets, never frontend source.
