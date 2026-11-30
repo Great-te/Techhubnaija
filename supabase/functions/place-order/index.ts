@@ -7,11 +7,17 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-function readKey(primary: string, fallbackJson: string, keyName: string) {
-  const direct = Deno.env.get(primary);
-  if (direct) return direct;
-  const parsed = JSON.parse(Deno.env.get(fallbackJson) ?? "{}");
-  return parsed[keyName] as string | undefined;
+function readKey(jsonEnv: string, legacyEnv: string) {
+  const raw = Deno.env.get(jsonEnv);
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed.default) return parsed.default as string;
+    } catch {
+      // Fall back to the legacy key if the new-key environment value is unavailable.
+    }
+  }
+  return Deno.env.get(legacyEnv) ?? undefined;
 }
 
 Deno.serve(async (request: Request) => {
@@ -24,8 +30,8 @@ Deno.serve(async (request: Request) => {
 
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
-    const anonKey = readKey("SUPABASE_ANON_KEY", "SUPABASE_PUBLISHABLE_KEYS", "default");
-    const serviceKey = readKey("SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SECRET_KEYS", "default");
+    const anonKey = readKey("SUPABASE_PUBLISHABLE_KEYS", "SUPABASE_ANON_KEY");
+    const serviceKey = readKey("SUPABASE_SECRET_KEYS", "SUPABASE_SERVICE_ROLE_KEY");
     const authorization = request.headers.get("Authorization");
 
     if (!supabaseUrl || !anonKey || !serviceKey || !authorization) {
