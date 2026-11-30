@@ -5,7 +5,7 @@ import { Star, ShoppingCart } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 interface ProductCardProps {
@@ -35,16 +35,18 @@ const ProductCard = ({
 }: ProductCardProps) => {
   const { addToCart } = useCart();
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const discount = originalPrice ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
 
   const handleAddToCart = async () => {
     if (!user) {
       toast({
-        title: "Sign in required",
-        description: "Please sign in to add items to your cart",
+        title: "Create an account or sign in",
+        description: "Sign in first and we will return you to your cart.",
         variant: "destructive"
       });
+      navigate("/auth?redirect=/cart");
       return;
     }
     
