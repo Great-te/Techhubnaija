@@ -17,6 +17,7 @@ const Auth = () => {
   const [signUpData, setSignUpData] = useState({ email: "", password: "", fullName: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [forgotPassword, setForgotPassword] = useState(false);
+  const [signupEmailSent, setSignupEmailSent] = useState(false);
   const [resetEmail, setResetEmail] = useState("");
 
   if (loading) {
@@ -41,8 +42,9 @@ const Auth = () => {
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    await signUp(signUpData.email, signUpData.password, signUpData.fullName);
+    const { error } = await signUp(signUpData.email, signUpData.password, signUpData.fullName);
     setIsSubmitting(false);
+    if (!error) setSignupEmailSent(true);
   };
 
   const handleResetPassword = async (e: React.FormEvent) => {
@@ -71,7 +73,15 @@ const Auth = () => {
             <CardTitle>{forgotPassword ? "Reset your password" : "Account Access"}</CardTitle>
           </CardHeader>
           <CardContent>
-            {forgotPassword ? (
+            {signupEmailSent ? (
+              <div className="space-y-4 text-center">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary"><Loader2 className="h-7 w-7" /></div>
+                <h3 className="text-lg font-semibold">Check your email to confirm your account</h3>
+                <p className="text-sm text-muted-foreground">We sent a secure confirmation link to {signUpData.email}. Open it to verify your email. You will be returned to the TechHub Naija website automatically.</p>
+                <a href="https://techhubnaija.vercel.app/" className="inline-flex w-full items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90">Back to TechHub Naija</a>
+                <Button type="button" variant="ghost" className="w-full" onClick={() => setSignupEmailSent(false)}>Back to account access</Button>
+              </div>
+            ) : forgotPassword ? (
               <form onSubmit={handleResetPassword} className="space-y-4">
                 <p className="text-sm text-muted-foreground">Enter your account email and we’ll send you a secure reset link.</p>
                 <div className="space-y-2">
