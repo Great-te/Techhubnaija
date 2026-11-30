@@ -9,11 +9,15 @@ import { Star, ArrowLeft, ShoppingCart, Share2, Minus, Plus } from "lucide-react
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { toast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/useAuth";
+import { useNavigate } from "react-router-dom";
 
 const ProductDetail = () => {
   const { id } = useParams();
   const product = products.find(p => p.id === id);
   const { addToCart } = useCart();
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const [quantity, setQuantity] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
 
@@ -33,9 +37,14 @@ const ProductDetail = () => {
   }
 
   const handleAddToCart = async () => {
-    for (let i = 0; i < quantity; i++) {
-      await addToCart(product.id);
+    if (!user) {
+      toast({ title: "Sign in required", description: "Create an account or sign in to continue." });
+      navigate("/auth?redirect=/cart");
+      return;
     }
+    for (let i = 0; i < quantity; i++) await addToCart(product.id);
+    toast({ title: "Added to cart", description: `${quantity} × ${product.name} added to your cart.` });
+    navigate("/cart");
   };
 
   const handleShare = () => {
