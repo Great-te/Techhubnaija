@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
@@ -12,7 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "@/hooks/use-toast";
-import { Activity, ArrowLeft, Boxes, ImagePlus, LayoutDashboard, Loader2, LogOut, PackagePlus, Pencil, Search, ShieldCheck, Save, X } from "lucide-react";
+import { Activity, ArrowLeft, Boxes, ImagePlus, LayoutDashboard, Loader2, LogOut, PackagePlus, Pencil, Search, ShieldCheck, Save, X, Trash2, Plus } from "lucide-react";
 
 const ADMIN_EMAIL = "greatmediaenterprise@gmail.com";
 const ADMIN_USER_ID = "4aaa8f5a-4c79-458b-bcb8-244ce5e670f9";
@@ -44,6 +44,9 @@ const AdminDashboard = () => {
   const [saving, setSaving] = useState(false);
   const [slides, setSlides] = useState<HomepageSlide[]>(defaultHomepageSlides);
   const [savingSlides, setSavingSlides] = useState(false);
+  const editorRef = useRef<HTMLFormElement>(null);
+  const [editorFocusKey, setEditorFocusKey] = useState(0);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const loadProducts = useCallback(async () => {
     setLoadingProducts(true);
@@ -59,7 +62,7 @@ const AdminDashboard = () => {
     supabase.from("site_settings").select("value").eq("key", "homepage_slides").maybeSingle().then(({ data, error }) => {
       if (error || !data || !Array.isArray(data.value)) return;
       const saved = data.value as unknown as Partial<HomepageSlide>[];
-      setSlides(defaultHomepageSlides.map((fallback, index) => ({ ...fallback, ...(saved[index] || {}) })));
+      setSlides(saved.length ? saved.map((slide, index) => ({ ...(defaultHomepageSlides[index] || defaultHomepageSlides[0]), ...slide } as HomepageSlide)) : defaultHomepageSlides);
     });
   }, [isAdmin, loadProducts]);
 
@@ -96,13 +99,21 @@ const AdminDashboard = () => {
     return adminProducts.filter((product) => !query || product.name.toLowerCase().includes(query) || product.category.toLowerCase().includes(query) || (product.brand || "").toLowerCase().includes(query));
   }, [adminProducts, search]);
 
+  useEffect(() => {
+    if (!editorFocusKey) return;
+    const frame = window.requestAnimationFrame(() => editorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    return () => window.cancelAnimationFrame(frame);
+  }, [editorFocusKey]);
+
   const beginEdit = (product?: EditableProduct) => {
     const next = product || {
       id: `new-${crypto.randomUUID()}`, name: "", price: 0, image: "", gallery: [],
       rating: 0, reviews: 0, inStock: true, category: "laptops", brand: "",
       description: "", specifications: [], isActive: true,
     };
+    setSection("products");
     setEditing({ ...next });
+    setEditorFocusKey((value) => value + 1);
     setMainImageFile(null);
     setGalleryFiles([]);
     setGalleryText((next.gallery || []).join("\n"));
@@ -161,6 +172,41 @@ const AdminDashboard = () => {
     } finally {
       setSaving(false);
     }
+  };
+
+  const removeProduct = async (product: EditableProduct) => {
+    if (!window.confirm(`Remove “${product.name}” from the storefront? You can restore it later by editing the archived product.`)) return;
+    setDeletingId(product.id);
+    try {
+      const { error } = await supabase.from("site_products").upsert({
+        id: product.id, name: product.name, price: Number(product.price) || 0,
+        original_price: product.originalPrice ?? null, image_url: product.image || null,
+        gallery: (product.gallery || []) as Json, category: product.category,
+        brand: product.brand || null, description: product.description || null,
+        specifications: (product.specifications || []) as Json,
+        price_note: product.priceNote || null, badge: product.badge || null,
+        in_stock: product.inStock, is_active: false, updated_at: new Date().toISOString(),
+      }, { onConflict: "id" });
+      if (error) throw error;
+      if (editing?.id === product.id) setEditing(null);
+      toast({ title: "Product removed", description: "It is now hidden from the storefront. You can restore it by editing the archived product." });
+      await loadProducts();
+    } catch (error) {
+      toast({ title: "Could not remove product", description: error instanceof Error ? error.message : "Please try again.", variant: "destructive" });
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  const addSlide = () => {
+    const template = defaultHomepageSlides[0];
+    setSlides((current) => [...current, { ...template, eyebrow: "Discover more", title: "Explore more at TechHub Naija.", description: "Find the technology and appliances you need.", tag: `New collection ${current.length + 1}`, action: "Shop now", imageAlt: "TechHub Naija featured collection" }]);
+  };
+
+  const removeSlide = (index: number) => {
+    if (slides.length <= 1) return;
+    if (!window.confirm(`Delete homepage banner ${index + 1}?`)) return;
+    setSlides((current) => current.filter((_, i) => i !== index));
   };
 
   const updateSlide = (index: number, field: keyof HomepageSlide, value: string) => {
@@ -231,7 +277,7 @@ const AdminDashboard = () => {
           <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div><CardTitle>Product catalogue</CardTitle><p className="mt-1 text-sm text-muted-foreground">Edit any listed product or add a new product to the live store.</p></div><Button onClick={() => beginEdit()}><PackagePlus className="mr-2 h-4 w-4" />Add product</Button></CardHeader>
           <CardContent>
             <div className="mb-5 flex flex-col gap-3 sm:flex-row"><div className="relative flex-1"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><Input className="pl-9" placeholder="Search products, brands or categories..." value={search} onChange={(event) => setSearch(event.target.value)} /></div><Button variant="outline" onClick={() => void loadProducts()} disabled={loadingProducts}>{loadingProducts ? <Loader2 className="h-4 w-4 animate-spin" /> : "Refresh catalogue"}</Button></div>
-            {editing && <form onSubmit={saveProduct} className="mb-7 space-y-5 rounded-2xl border border-primary/30 bg-primary/5 p-4 sm:p-6">
+            {editing && <form ref={editorRef} onSubmit={saveProduct} className="mb-7 scroll-mt-24 space-y-5 rounded-2xl border border-primary/30 bg-primary/5 p-4 sm:p-6">
               <div className="flex items-center justify-between"><div><h3 className="text-lg font-semibold">{editing.name ? "Edit product" : "Add new product"}</h3><p className="text-xs text-muted-foreground">Changes are saved to the live catalogue database.</p></div><Button type="button" variant="ghost" size="icon" onClick={() => setEditing(null)}><X className="h-4 w-4" /></Button></div>
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-2 md:col-span-2"><Label>Product name *</Label><Input value={editing.name} onChange={(event) => setEditing({ ...editing, name: event.target.value })} required /></div>
@@ -249,13 +295,13 @@ const AdminDashboard = () => {
               </div>
               <div className="flex flex-wrap justify-end gap-2"><Button type="button" variant="outline" onClick={() => setEditing(null)}>Cancel</Button><Button type="submit" disabled={saving}>{saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}Save product</Button></div>
             </form>}
-            <div className="space-y-3">{visibleProducts.map((product) => <div key={product.id} className="flex flex-col gap-3 rounded-xl border bg-background p-3 sm:flex-row sm:items-center"><img src={product.image || "/placeholder.svg"} alt={product.name} className="h-20 w-20 rounded-lg bg-muted object-cover" onError={(event) => { event.currentTarget.src = "/placeholder.svg"; }} /><div className="min-w-0 flex-1"><p className="font-semibold">{product.name}</p><p className="text-xs capitalize text-muted-foreground">{product.brand || "Unbranded"} · {product.category}</p><div className="mt-1 flex flex-wrap items-center gap-2"><span className="text-sm font-bold">{money(product.price)}</span><Badge variant={product.isActive ? "default" : "secondary"}>{product.isActive ? "Published" : "Archived"}</Badge>{!product.inStock && <Badge variant="destructive">Out of stock</Badge>}</div></div><Button variant="outline" size="sm" onClick={() => beginEdit(product)}><Pencil className="mr-2 h-4 w-4" />Edit</Button></div>)}{!visibleProducts.length && <p className="py-8 text-center text-sm text-muted-foreground">No products match your search.</p>}</div>
+            <div className="space-y-3">{visibleProducts.map((product) => <div key={product.id} className="flex flex-col gap-3 rounded-xl border bg-background p-3 sm:flex-row sm:items-center"><img src={product.image || "/placeholder.svg"} alt={product.name} className="h-20 w-20 rounded-lg bg-muted object-cover" onError={(event) => { event.currentTarget.src = "/placeholder.svg"; }} /><div className="min-w-0 flex-1"><p className="font-semibold">{product.name}</p><p className="text-xs capitalize text-muted-foreground">{product.brand || "Unbranded"} · {product.category}</p><div className="mt-1 flex flex-wrap items-center gap-2"><span className="text-sm font-bold">{money(product.price)}</span><Badge variant={product.isActive ? "default" : "secondary"}>{product.isActive ? "Published" : "Archived"}</Badge>{!product.inStock && <Badge variant="destructive">Out of stock</Badge>}</div></div><div className="flex shrink-0 gap-2"><Button variant="outline" size="sm" onClick={() => beginEdit(product)}><Pencil className="mr-2 h-4 w-4" />Edit</Button><Button variant="destructive" size="sm" onClick={() => void removeProduct(product)} disabled={deletingId === product.id}>{deletingId === product.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="mr-1 h-4 w-4" />}Remove</Button></div></div>)}{!visibleProducts.length && <p className="py-8 text-center text-sm text-muted-foreground">No products match your search.</p>}</div>
           </CardContent>
         </Card>}
 
         {section === "homepage" && <Card>
-          <CardHeader><CardTitle>Homepage carousel banners</CardTitle><p className="text-sm text-muted-foreground">Change the rotating homepage slides, text, destination category and photos.</p></CardHeader>
-          <CardContent className="space-y-6">{slides.map((slide, index) => <div key={index} className="grid gap-4 rounded-xl border p-4 md:grid-cols-[180px_1fr]"><div className="space-y-2"><img src={slide.image} alt={slide.imageAlt} className="h-32 w-full rounded-lg bg-muted object-cover" onError={(event) => { event.currentTarget.src = "/placeholder.svg"; }} /><Label>Replace banner image</Label><Input type="file" accept="image/*" onChange={(event) => void uploadSlideImage(index, event.target.files?.[0])} /></div><div className="grid gap-3 sm:grid-cols-2"><div className="space-y-1"><Label>Small heading</Label><Input value={slide.eyebrow} onChange={(event) => updateSlide(index, "eyebrow", event.target.value)} /></div><div className="space-y-1"><Label>Banner tag</Label><Input value={slide.tag} onChange={(event) => updateSlide(index, "tag", event.target.value)} /></div><div className="space-y-1 sm:col-span-2"><Label>Main heading</Label><Input value={slide.title} onChange={(event) => updateSlide(index, "title", event.target.value)} /></div><div className="space-y-1 sm:col-span-2"><Label>Description</Label><Textarea rows={2} value={slide.description} onChange={(event) => updateSlide(index, "description", event.target.value)} /></div><div className="space-y-1"><Label>Button text</Label><Input value={slide.action} onChange={(event) => updateSlide(index, "action", event.target.value)} /></div><div className="space-y-1"><Label>Category link</Label><select className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm" value={slide.category} onChange={(event) => updateSlide(index, "category", event.target.value)}>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></div><div className="space-y-1 sm:col-span-2"><Label>Image description (alt text)</Label><Input value={slide.imageAlt} onChange={(event) => updateSlide(index, "imageAlt", event.target.value)} /></div></div></div>)}<div className="flex justify-end"><Button onClick={() => void saveSlides()} disabled={savingSlides}>{savingSlides ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}Save homepage banners</Button></div></CardContent>
+          <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><CardTitle>Homepage carousel banners</CardTitle><p className="text-sm text-muted-foreground">Add, remove and edit the rotating homepage slides, text, destination category and photos.</p></div><Button onClick={addSlide}><Plus className="mr-2 h-4 w-4" />Add banner</Button></CardHeader>
+          <CardContent className="space-y-6">{slides.map((slide, index) => <div key={index} className="grid gap-4 rounded-xl border p-4 md:grid-cols-[180px_1fr]"><div className="space-y-2"><img src={slide.image} alt={slide.imageAlt} className="h-32 w-full rounded-lg bg-muted object-cover" onError={(event) => { event.currentTarget.src = "/placeholder.svg"; }} /><Label>Replace banner image</Label><Input type="file" accept="image/*" onChange={(event) => void uploadSlideImage(index, event.target.files?.[0])} /></div><div className="grid gap-3 sm:grid-cols-2"><div className="flex items-center justify-between sm:col-span-2"><p className="font-semibold">Banner {index + 1}</p><Button type="button" variant="destructive" size="sm" onClick={() => removeSlide(index)} disabled={slides.length <= 1}><Trash2 className="mr-2 h-4 w-4" />Delete banner</Button></div><div className="space-y-1"><Label>Small heading</Label><Input value={slide.eyebrow} onChange={(event) => updateSlide(index, "eyebrow", event.target.value)} /></div><div className="space-y-1"><Label>Banner tag</Label><Input value={slide.tag} onChange={(event) => updateSlide(index, "tag", event.target.value)} /></div><div className="space-y-1 sm:col-span-2"><Label>Main heading</Label><Input value={slide.title} onChange={(event) => updateSlide(index, "title", event.target.value)} /></div><div className="space-y-1 sm:col-span-2"><Label>Description</Label><Textarea rows={2} value={slide.description} onChange={(event) => updateSlide(index, "description", event.target.value)} /></div><div className="space-y-1"><Label>Button text</Label><Input value={slide.action} onChange={(event) => updateSlide(index, "action", event.target.value)} /></div><div className="space-y-1"><Label>Category link</Label><select className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm" value={slide.category} onChange={(event) => updateSlide(index, "category", event.target.value)}>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></div><div className="space-y-1 sm:col-span-2"><Label>Image description (alt text)</Label><Input value={slide.imageAlt} onChange={(event) => updateSlide(index, "imageAlt", event.target.value)} /></div></div></div>)}<div className="flex justify-end"><Button onClick={() => void saveSlides()} disabled={savingSlides}>{savingSlides ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}Save homepage banners</Button></div></CardContent>
         </Card>}
       </main>
     </div>
