@@ -98,14 +98,31 @@ Copy-Item .env.example .env
 cp .env.example .env
 ```
 
-Open `.env` in VS Code and set the project URL and your Supabase publishable key:
+Open `.env` in VS Code. If you are setting up your own copy of TechHub Naija, create a Supabase project at https://supabase.com/dashboard and enter that project's credentials:
 
 ```env
-VITE_SUPABASE_URL=https://jqvlukbigjaeqsrgculs.supabase.co
+VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
 ```
 
-Get the publishable key from the TechHub Naija project in the Supabase Dashboard under **Project Settings → API Keys**. Use the publishable key (or the legacy anon key if your project still uses it). Do not use a secret key or service-role key in this frontend application.
+Replace both placeholders with values from your own Supabase project:
+
+- **Project URL:** Supabase Dashboard → your project → **Project Settings → API** (or **Data API**, depending on the dashboard layout).
+- **Publishable key:** Supabase Dashboard → your project → **Project Settings → API Keys**. Use the publishable key (or the legacy `anon` key if that is what your project provides).
+
+For example, the URL format is `https://abcdefghijklmnop.supabase.co`. Do not copy the example placeholders literally. Do not use a Supabase secret key or `service_role` key in this frontend application.
+
+### Set up the database for your own project
+
+The repository includes database migration files in `supabase/migrations/`. To apply them to your own Supabase project, install/use the Supabase CLI, authenticate, link your project, and push the migrations:
+
+```bash
+npx supabase login
+npx supabase link --project-ref YOUR_PROJECT_REF
+npx supabase db push
+```
+
+Replace `YOUR_PROJECT_REF` with the reference shown in your Supabase project URL. The CLI will ask you for your database password when required. Review the migrations before applying them to a production database.
 
 The local `.env` file is ignored by Git and must not be committed.
 
@@ -142,13 +159,9 @@ npm run build
 
 ## Supabase configuration
 
-TechHub Naija uses this Supabase project:
+The hosted TechHub Naija website is configured to use its production Supabase project. Developers running their own copy should create and configure a separate Supabase project, then use its URL and publishable key in their local `.env` file and deployment environment variables.
 
-- **Project name:** API
-- **Project reference:** `jqvlukbigjaeqsrgculs`
-- **Project URL:** https://jqvlukbigjaeqsrgculs.supabase.co
-
-The application uses Supabase for authentication and data services. The database includes application data for products, customer profiles, carts, orders, and contact messages. Row Level Security (RLS) policies are used to protect customer-specific records.
+The application uses Supabase for authentication and data services. The repository includes database migrations under `supabase/migrations/` for setting up the schema and policies. Row Level Security (RLS) policies are used to protect customer-specific records.
 
 For authentication redirects, configure the Supabase Dashboard under **Authentication → URL Configuration**:
 
@@ -165,7 +178,7 @@ If you use a different deployment domain, add that domain to the redirect allowl
 4. Add these environment variables in the Vercel project settings:
 
    ```env
-   VITE_SUPABASE_URL=https://jqvlukbigjaeqsrgculs.supabase.co
+   VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
    VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
    ```
 
