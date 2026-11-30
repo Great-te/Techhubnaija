@@ -141,27 +141,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Newsletter Section */}
-      <section className="py-16 bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold text-foreground mb-4">Stay Updated</h2>
-          <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Be the first to know about new products, exclusive deals, and tech news. 
-            Join over 10,000 satisfied customers.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-            <input
-              type="email"
-              placeholder="Enter your email"
-              className="flex-1 px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-            />
-            <Button size="lg" className="px-8">
-              Subscribe Now
-            </Button>
-          </div>
-        </div>
-      </section>
-
       <Footer />
     </div>
   );
