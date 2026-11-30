@@ -4,7 +4,7 @@ import {ArrowLeft,ArrowRight,ChevronRight,Headphones,ShieldCheck,Truck,Zap} from
 import {useNavigate} from "react-router-dom";import {defaultHomepageSlides,type HomepageSlide} from "@/data/homepageSlides";import {supabase} from "@/integrations/supabase/client";
 const HeroSection=()=>{
  const navigate=useNavigate();const [slides,setSlides]=useState<HomepageSlide[]>(defaultHomepageSlides);const [activeSlide,setActiveSlide]=useState(0);const slide=slides[activeSlide]||defaultHomepageSlides[0];
- useEffect(()=>{let active=true;supabase.from("site_settings").select("value").eq("key","homepage_slides").maybeSingle().then(({data})=>{if(!active||!data||!Array.isArray(data.value))return;const saved=data.value as unknown as Partial<HomepageSlide>[];setSlides(defaultHomepageSlides.map((fallback,index)=>({...fallback,...(saved[index]||{})})));});return()=>{active=false;};},[]);
+ useEffect(()=>{let active=true;supabase.from("site_settings").select("value").eq("key","homepage_slides").maybeSingle().then(({data})=>{if(!active||!data||!Array.isArray(data.value))return;const saved=data.value as unknown as Partial<HomepageSlide>[];setSlides(saved.length?saved.map((item,index)=>({...defaultHomepageSlides[index]||defaultHomepageSlides[0],...item} as HomepageSlide)):defaultHomepageSlides);});return()=>{active=false;};},[]);
  useEffect(()=>{if(activeSlide>=slides.length)setActiveSlide(0);},[activeSlide,slides.length]);
  useEffect(()=>{const timer=window.setInterval(()=>setActiveSlide(current=>(current+1)%slides.length),5500);return()=>window.clearInterval(timer);},[slides.length]);
  const goTo=(index:number)=>setActiveSlide((index+slides.length)%slides.length);
