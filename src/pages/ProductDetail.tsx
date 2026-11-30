@@ -9,13 +9,11 @@ import { Star, ArrowLeft, ShoppingCart, Share2, Minus, Plus } from "lucide-react
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { toast } from "@/hooks/use-toast";
-import { useAuth } from "@/hooks/useAuth";
 
 const ProductDetail = () => {
   const { id } = useParams();
   const product = products.find(p => p.id === id);
   const { addToCart } = useCart();
-  const { user } = useAuth();
   const navigate = useNavigate();
   const [quantity, setQuantity] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
@@ -42,11 +40,6 @@ const ProductDetail = () => {
   const handleAddToCart = async () => {
     if (product.price <= 0) {
       window.open(`https://wa.me/2348165772892?text=${encodeURIComponent(`Hello TechHub Naija, please send me the current price and availability for ${product.name}.`)}`, "_blank", "noopener,noreferrer");
-      return;
-    }
-    if (!user) {
-      toast({ title: "Sign in required", description: "Create an account or sign in to continue." });
-      navigate("/auth?redirect=/cart");
       return;
     }
     await addToCart(product.id, quantity);
