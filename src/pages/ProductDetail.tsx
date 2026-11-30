@@ -175,7 +175,7 @@ const ProductDetail = () => {
             <div className="flex items-center gap-2">
               <div className={`w-2 h-2 rounded-full ${product.inStock ? 'bg-green-500' : 'bg-red-500'}`} />
               <span className={`text-sm ${product.inStock ? 'text-green-600' : 'text-red-600'}`}>
-                {product.inStock ? 'Availability confirmed before payment' : 'Currently unavailable'}
+                {product.inStock ? 'Stock status confirmed when your order is reviewed' : 'Currently unavailable'}
               </span>
             </div>
 
