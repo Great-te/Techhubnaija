@@ -22,7 +22,7 @@ const HeroSection = () => {
                 <br />Your Dreams
               </h1>
               <p className="text-lg text-muted-foreground max-w-md">
-                Shop laptops, smartphones, computers, cameras, networking gear and professional live-streaming equipment. Confirm current price, stock and warranty before payment.
+                TechHub Naija is a technology retail and solutions hub. We source laptops, phones, computers, networking gear and professional studio equipment, and help customers choose the right products for work, business and content creation.
               </p>
             </div>
 
@@ -105,15 +105,15 @@ const HeroSection = () => {
                 <div className="w-3 h-3 bg-success rounded-full animate-pulse"></div>
                 <div>
                   <p className="text-xs font-medium text-foreground">TechHub Naija</p>
-                  <p className="text-xs text-muted-foreground">Technology store</p>
+                  <p className="text-xs text-muted-foreground">Gadgets · IT · Studio gear</p>
                 </div>
               </div>
             </div>
 
             <div className="absolute -bottom-4 -right-4 bg-card border border-border rounded-xl p-4 shadow-medium z-20">
               <div>
-                <p className="text-xs text-muted-foreground">Need a current price?</p>
-                <p className="text-lg font-bold text-foreground">Request a quote</p>
+                <p className="text-xs text-muted-foreground">Looking for the right setup?</p>
+                <p className="text-lg font-bold text-foreground">Talk to our team</p>
               </div>
             </div>
 
