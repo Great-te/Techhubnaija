@@ -37,9 +37,13 @@ const ProductCard = ({
   const { user } = useAuth();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
-  const discount = originalPrice ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
+  const discount = originalPrice && price > 0 ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
 
   const handleAddToCart = async () => {
+    if (price <= 0) {
+      navigate(`/product/${id}`);
+      return;
+    }
     if (!user) {
       toast({
         title: "Create an account or sign in",
@@ -112,7 +116,7 @@ const ProductCard = ({
             {/* Price */}
             <div className="flex items-center gap-2">
               <span className="text-lg font-bold text-foreground">
-                ₦{price.toLocaleString()}
+                {price > 0 ? `₦${price.toLocaleString()}` : "Price on enquiry"}
               </span>
               {price > 0 && originalPrice && (
                 <span className="text-sm text-muted-foreground line-through">
@@ -145,7 +149,7 @@ const ProductCard = ({
           ) : (
             <>
               <ShoppingCart className="w-3 h-3 mr-1" />
-              Add to Cart
+              {price > 0 ? "Add to Cart" : "View & Request Price"}
             </>
           )}
         </Button>
