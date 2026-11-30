@@ -5,7 +5,9 @@ import { useAuth } from "@/hooks/useAuth";
 import { useCart } from "@/hooks/useCart";
 import { Link, useNavigate } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const CATEGORY_LINKS = [
   { id: "laptops", label: "Laptops" },
@@ -24,6 +26,23 @@ const Header = () => {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!user) { setAvatarUrl(null); return; }
+    let active = true;
+    const loadAvatar = async () => {
+      const { data } = await supabase.from("profiles").select("avatar_url").eq("id", user.id).maybeSingle();
+      if (active) setAvatarUrl(data?.avatar_url || null);
+    };
+    void loadAvatar();
+    const handleAvatarUpdate = (event: Event) => {
+      const customEvent = event as CustomEvent<{ avatarUrl?: string | null }>;
+      setAvatarUrl(customEvent.detail?.avatarUrl || null);
+    };
+    window.addEventListener("techhub:profile-avatar-updated", handleAvatarUpdate);
+    return () => { active = false; window.removeEventListener("techhub:profile-avatar-updated", handleAvatarUpdate); };
+  }, [user?.id]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,9 +75,9 @@ const Header = () => {
             {user ? (
               <Link to="/account">
                 <Button variant="ghost" size="sm" className="hidden sm:flex">
-                  <User className="mr-2 h-4 w-4" /> My Account <ChevronDown className="ml-1 h-3 w-3" />
+                  <Avatar className="mr-2 h-7 w-7"><AvatarImage src={avatarUrl || undefined} alt="Your profile photo" /><AvatarFallback><User className="h-4 w-4" /></AvatarFallback></Avatar> My Account <ChevronDown className="ml-1 h-3 w-3" />
                 </Button>
-                <Button variant="ghost" size="icon" className="sm:hidden" aria-label="My Account"><User className="h-5 w-5" /></Button>
+                <Button variant="ghost" size="icon" className="sm:hidden" aria-label="My Account"><Avatar className="h-7 w-7"><AvatarImage src={avatarUrl || undefined} alt="Your profile photo" /><AvatarFallback><User className="h-4 w-4" /></AvatarFallback></Avatar></Button>
               </Link>
             ) : (
               <Link to="/auth"><Button variant="ghost" size="sm"><User className="mr-2 h-4 w-4" />Sign In</Button></Link>
