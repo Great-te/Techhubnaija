@@ -10,6 +10,7 @@ import { useSearchParams } from "react-router-dom";
 
 const Index = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [sortOrder, setSortOrder] = useState<string>("featured");
   const [searchParams] = useSearchParams();
 
   useEffect(() => {
@@ -57,6 +58,13 @@ const Index = () => {
   if (showDeals) {
     filteredProducts = filteredProducts.filter(product => product.originalPrice && product.originalPrice > product.price);
   }
+
+  const sortedProducts = [...filteredProducts].sort((a, b) => {
+    if (sortOrder === "price-low") return a.price - b.price;
+    if (sortOrder === "price-high") return b.price - a.price;
+    if (sortOrder === "name") return a.name.localeCompare(b.name);
+    return 0;
+  });
 
   const featuredProducts = products.filter(product => product.price > 0).slice(0, 8);
 
@@ -144,20 +152,31 @@ const Index = () => {
       {/* All Products */}
       <section id="products" className="scroll-mt-36 py-12 bg-muted/10">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-foreground mb-4">
-              {showDeals ? "Hot Deals" : 
-               searchQuery ? `Search Results for "${searchQuery}"` :
-               selectedCategory === "all" ? "All Products" : 
-               categories.find(c => c.id === selectedCategory)?.name}
-            </h2>
-            <p className="text-muted-foreground">
-              {filteredProducts.length} products available
-            </p>
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="text-center sm:text-left">
+              <h2 className="text-3xl font-bold text-foreground mb-4">
+                {showDeals ? "Hot Deals" : 
+                 searchQuery ? `Search Results for "${searchQuery}"` :
+                 selectedCategory === "all" ? "All Products" : 
+                 categories.find(c => c.id === selectedCategory)?.name}
+              </h2>
+              <p className="text-muted-foreground">
+                {sortedProducts.length} products available
+              </p>
+            </div>
+            <label className="flex items-center gap-2 text-sm text-muted-foreground">
+              Sort by
+              <select value={sortOrder} onChange={(event) => setSortOrder(event.target.value)} className="rounded-md border border-border bg-background px-3 py-2 text-foreground">
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+              </select>
+            </label>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {filteredProducts.map((product) => (
+            {sortedProducts.map((product) => (
               <ProductCard key={product.id} {...product} />
             ))}
           </div>
