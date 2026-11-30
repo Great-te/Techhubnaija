@@ -58,7 +58,7 @@ const Index = () => {
     filteredProducts = filteredProducts.filter(product => product.originalPrice && product.originalPrice > product.price);
   }
 
-  const featuredProducts = products.slice(0, 8);
+  const featuredProducts = products.filter(product => product.price > 0).slice(0, 8);
 
   return (
     <div className="min-h-screen bg-background">
