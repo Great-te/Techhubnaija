@@ -13,22 +13,6 @@ const Cart = () => {
   const { items, loading, removeFromCart, updateQuantity } = useCart();
   const { user } = useAuth();
 
-  if (!user) {
-    return (
-      <div className="min-h-screen bg-background">
-        <Header />
-        <div className="container mx-auto px-4 py-16 text-center">
-          <ShoppingBag className="w-16 h-16 mx-auto text-muted-foreground mb-4" />
-          <h2 className="text-2xl font-bold mb-4">Sign in to view your cart</h2>
-          <Link to="/auth?redirect=/cart">
-            <Button>Sign In</Button>
-          </Link>
-        </div>
-        <Footer />
-      </div>
-    );
-  }
-
   if (loading) {
     return (
       <div className="min-h-screen bg-background">
@@ -157,7 +141,7 @@ const Cart = () => {
                 </div>
                 
                 {hasQuoteItems && <p className="text-xs text-muted-foreground">Some items need a current supplier quote. Your order will be submitted as a price-confirmation request.</p>}
-                <Link to="/checkout"><Button className="w-full" size="lg">Proceed to Checkout</Button></Link>
+                <Link to={user ? "/checkout" : "/auth?redirect=/checkout"}><Button className="w-full" size="lg">{user ? "Proceed to Checkout" : "Sign in to Checkout"}</Button></Link>
                 
                 <div className="text-center">
                   <p className="text-sm text-muted-foreground">
