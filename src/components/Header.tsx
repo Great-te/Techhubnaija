@@ -13,6 +13,7 @@ const CATEGORY_LINKS = [
   { id: "computers", label: "Computers" },
   { id: "network", label: "Network Equipment" },
   { id: "cameras", label: "Cameras" },
+  { id: "streaming", label: "Live Streaming Gear" },
 ];
 
 const Header = () => {
