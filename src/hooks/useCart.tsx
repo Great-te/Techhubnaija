@@ -13,7 +13,7 @@ interface CartItem {
 interface CartContextType {
   items: CartItem[];
   loading: boolean;
-  addToCart: (productId: string) => Promise<void>;
+  addToCart: (productId: string, quantity?: number) => Promise<void>;
   removeFromCart: (itemId: string) => Promise<void>;
   updateQuantity: (itemId: string, quantity: number) => Promise<void>;
   clearCart: () => Promise<void>;
@@ -58,7 +58,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     fetchCartItems();
   }, [user]);
 
-  const addToCart = async (productId: string) => {
+  const addToCart = async (productId: string, quantity = 1) => {
     if (!user) {
       toast({
         title: "Sign in required",
@@ -69,30 +69,39 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     }
 
     try {
-      // Check if item already exists
-      const existingItem = items.find(item => item.product_id === productId);
-      
+      const { data: existingItem, error: lookupError } = await supabase
+        .from("cart")
+        .select("id, quantity")
+        .eq("user_id", user.id)
+        .eq("product_id", productId)
+        .maybeSingle();
+
+      if (lookupError) throw lookupError;
+
       if (existingItem) {
-        await updateQuantity(existingItem.id, existingItem.quantity + 1);
+        const { error } = await supabase
+          .from("cart")
+          .update({ quantity: existingItem.quantity + Math.max(1, quantity) })
+          .eq("id", existingItem.id);
+        if (error) throw error;
       } else {
         const { error } = await supabase
-          .from('cart')
-          .insert({ 
+          .from("cart")
+          .insert({
             user_id: user.id,
             product_id: productId,
-            quantity: 1
+            quantity: Math.max(1, quantity),
           });
-
         if (error) throw error;
-        await fetchCartItems();
-        
-        toast({
-          title: "Added to cart",
-          description: "Item has been added to your cart"
-        });
       }
+
+      await fetchCartItems();
+      toast({
+        title: "Added to cart",
+        description: `${Math.max(1, quantity)} item(s) added to your cart`
+      });
     } catch (error: any) {
-      console.error('Error adding to cart:', error);
+      console.error("Error adding to cart:", error);
       toast({
         title: "Error",
         description: "Failed to add item to cart",
