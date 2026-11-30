@@ -20,7 +20,7 @@ const Cart = () => {
         <div className="container mx-auto px-4 py-16 text-center">
           <ShoppingBag className="w-16 h-16 mx-auto text-muted-foreground mb-4" />
           <h2 className="text-2xl font-bold mb-4">Sign in to view your cart</h2>
-          <Link to="/auth">
+          <Link to="/auth?redirect=/cart">
             <Button>Sign In</Button>
           </Link>
         </div>
