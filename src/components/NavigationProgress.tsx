@@ -1,10 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { startTabSpinner, stopTabSpinner } from "@/lib/tabSpinner";
 
 export default function NavigationProgress() {
   const location = useLocation();
   const [active, setActive] = useState(false);
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [location.pathname]);
 
   useEffect(() => {
     setActive(true);
