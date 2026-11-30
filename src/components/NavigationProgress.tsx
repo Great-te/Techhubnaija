@@ -16,8 +16,8 @@ export default function NavigationProgress() {
     const timer = window.setTimeout(() => {
       setActive(false);
       stopTabSpinner();
-    }, 700);
-    return () => window.clearTimeout(timer);
+    }, 1400);
+    return () => { window.clearTimeout(timer); stopTabSpinner(); };
   }, [location.pathname, location.search, location.hash]);
 
   return (
