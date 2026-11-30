@@ -4,11 +4,14 @@ import ProductCard from "@/components/ProductCard";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { products, categories } from "@/data/products";
+import { categories } from "@/data/products";
+import { useManagedProducts } from "@/hooks/useManagedProducts";
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 
 const Index = () => {
+  const { products, loading: productsLoading } = useManagedProducts();
+  const dynamicCategories = dynamicCategories.map((category) => ({ ...category, count: products.filter((product) => product.category === category.id).length }));
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [sortOrder, setSortOrder] = useState<string>("featured");
   const [currentPage, setCurrentPage] = useState(1);
@@ -164,10 +167,10 @@ const Index = () => {
                 {showDeals ? "Hot Deals" : 
                  searchQuery ? `Search Results for "${searchQuery}"` :
                  selectedCategory === "all" ? "All Products" : 
-                 categories.find(c => c.id === selectedCategory)?.name}
+                 dynamicCategories.find(c => c.id === selectedCategory)?.name}
               </h2>
               <p className="text-muted-foreground">
-                {sortedProducts.length} products available
+                {productsLoading ? "Updating catalogue…" : `${sortedProducts.length} products available`}
               </p>
             </div>
             <label className="flex items-center gap-2 text-sm text-muted-foreground">

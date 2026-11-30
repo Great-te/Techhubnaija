@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
 import { CartProvider } from "@/hooks/useCart";
 import Index from "./pages/Index";
+import AdminDashboard from "./pages/AdminDashboard";
 import Auth from "./pages/Auth";
 import Cart from "./pages/Cart";
 import Account from "./pages/Account";
@@ -31,6 +32,7 @@ const App = () => (
             <NavigationProgress />
             <Routes>
               <Route path="/" element={<Index />} />
+              <Route path="/admin" element={<AdminDashboard />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/cart" element={<Cart />} />
               <Route path="/account" element={<Account />} />

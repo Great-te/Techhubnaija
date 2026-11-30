@@ -87,20 +87,20 @@ export type Database = {
           created_at: string
           currency: string
           customer_note: string | null
+          delivered_at: string | null
           id: string
           order_items: Json
           order_number: string
           payment_method: string
           payment_status: string
+          shipped_at: string | null
           shipping_address: Json
+          shipping_carrier: string | null
           shipping_fee: number
           status: string
           subtotal: number
           total_amount: number
           tracking_number: string | null
-          shipping_carrier: string | null
-          shipped_at: string | null
-          delivered_at: string | null
           updated_at: string
           user_id: string
         }
@@ -108,20 +108,20 @@ export type Database = {
           created_at?: string
           currency?: string
           customer_note?: string | null
+          delivered_at?: string | null
           id?: string
           order_items?: Json
           order_number?: string
           payment_method?: string
           payment_status?: string
+          shipped_at?: string | null
           shipping_address: Json
+          shipping_carrier?: string | null
           shipping_fee?: number
           status?: string
           subtotal: number
           total_amount: number
           tracking_number?: string | null
-          shipping_carrier?: string | null
-          shipped_at?: string | null
-          delivered_at?: string | null
           updated_at?: string
           user_id: string
         }
@@ -129,20 +129,20 @@ export type Database = {
           created_at?: string
           currency?: string
           customer_note?: string | null
+          delivered_at?: string | null
           id?: string
           order_items?: Json
           order_number?: string
           payment_method?: string
           payment_status?: string
+          shipped_at?: string | null
           shipping_address?: Json
+          shipping_carrier?: string | null
           shipping_fee?: number
           status?: string
           subtotal?: number
           total_amount?: number
           tracking_number?: string | null
-          shipping_carrier?: string | null
-          shipped_at?: string | null
-          delivered_at?: string | null
           updated_at?: string
           user_id?: string
         }
@@ -216,6 +216,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          address: string | null
           avatar_url: string | null
           created_at: string
           email: string | null
@@ -225,6 +226,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          address?: string | null
           avatar_url?: string | null
           created_at?: string
           email?: string | null
@@ -234,6 +236,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          address?: string | null
           avatar_url?: string | null
           created_at?: string
           email?: string | null
@@ -241,6 +244,81 @@ export type Database = {
           id?: string
           phone?: string | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      site_products: {
+        Row: {
+          badge: string | null
+          brand: string | null
+          category: string
+          created_at: string
+          description: string | null
+          gallery: Json
+          id: string
+          image_url: string | null
+          in_stock: boolean
+          is_active: boolean
+          name: string
+          original_price: number | null
+          price: number
+          price_note: string | null
+          specifications: Json
+          updated_at: string
+        }
+        Insert: {
+          badge?: string | null
+          brand?: string | null
+          category: string
+          created_at?: string
+          description?: string | null
+          gallery?: Json
+          id: string
+          image_url?: string | null
+          in_stock?: boolean
+          is_active?: boolean
+          name: string
+          original_price?: number | null
+          price?: number
+          price_note?: string | null
+          specifications?: Json
+          updated_at?: string
+        }
+        Update: {
+          badge?: string | null
+          brand?: string | null
+          category?: string
+          created_at?: string
+          description?: string | null
+          gallery?: Json
+          id?: string
+          image_url?: string | null
+          in_stock?: boolean
+          is_active?: boolean
+          name?: string
+          original_price?: number | null
+          price?: number
+          price_note?: string | null
+          specifications?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          key: string
+          updated_at: string
+          value: Json
+        }
+        Insert: {
+          key: string
+          updated_at?: string
+          value?: Json
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: Json
         }
         Relationships: []
       }

@@ -3,7 +3,7 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { products } from "@/data/products";
+import { useManagedProducts } from "@/hooks/useManagedProducts";
 import { useCart } from "@/hooks/useCart";
 import { Star, ArrowLeft, ShoppingCart, Share2, Minus, Plus } from "lucide-react";
 import Header from "@/components/Header";
@@ -12,12 +12,15 @@ import { toast } from "@/hooks/use-toast";
 
 const ProductDetail = () => {
   const { id } = useParams();
+  const { products, loading: productsLoading } = useManagedProducts();
   const product = products.find(p => p.id === id);
   const { addToCart } = useCart();
   const navigate = useNavigate();
   const [quantity, setQuantity] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
   useEffect(() => setSelectedImage(0), [id]);
+
+  if (!product && productsLoading) return <div className="flex min-h-screen items-center justify-center"><span className="text-sm text-muted-foreground">Loading product…</span></div>;
 
   if (!product) {
     return (
