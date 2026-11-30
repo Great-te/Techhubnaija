@@ -7,7 +7,7 @@ TechHub Naija is an independent Nigerian technology e-commerce storefront built 
 - Responsive catalogue for laptops, smartphones, computers, cameras, networking devices, audio, tablets, gaming and accessories.
 - Product details, category/search navigation and customer shopping cart.
 - Customer registration, email/password sign-in, session persistence and password reset with Supabase Auth.
-- Supabase Postgres tables for products, profiles, carts, orders and contact messages.
+- 61 catalogue items across laptops, phones, computers, cameras, networking, audio, tablets, gaming, accessories and live-streaming equipment.\n- Customer checkout and server-side order creation through a Supabase Edge Function.\n- Supabase Postgres tables for products, profiles, carts, orders and contact messages.
 - Row Level Security (RLS) to isolate customer profiles, carts and orders.
 - Animated in-page loading states and a canvas-driven favicon spinner for Supabase requests.
 - Vercel-ready single-page application routing.
