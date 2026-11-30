@@ -52,7 +52,7 @@ const Cart = () => {
   const handleCheckout = () => {
     toast({
       title: "Coming Soon!",
-      description: "Checkout functionality will be available soon. For now, please contact us on WhatsApp: +234 816 577 2892"
+      description: "Checkout functionality will be available soon. Please email greatenterprise05@gmail.com to confirm current pricing and availability."
     });
   };
 
