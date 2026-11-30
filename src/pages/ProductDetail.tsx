@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { products } from "@/data/products";
 import { useCart } from "@/hooks/useCart";
-import { Star, ArrowLeft, ShoppingCart, Heart, Share2, Minus, Plus } from "lucide-react";
+import { Star, ArrowLeft, ShoppingCart, Share2, Minus, Plus } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { toast } from "@/hooks/use-toast";
@@ -142,7 +142,7 @@ const ProductDetail = () => {
               </div>
               {product.priceNote && <p className="text-sm text-muted-foreground">{product.priceNote}</p>}
               <p className="text-sm text-muted-foreground">
-                Price includes VAT. Free shipping within Lagos.
+                Final price, warranty and delivery fee are confirmed before payment.
               </p>
             </div>
 
@@ -190,10 +190,6 @@ const ProductDetail = () => {
               </Button>
               
               <div className="flex gap-3">
-                <Button variant="outline" className="flex-1">
-                  <Heart className="w-4 h-4 mr-2" />
-                  Save for Later
-                </Button>
                 <Button variant="outline" className="flex-1" onClick={handleShare}>
                   <Share2 className="w-4 h-4 mr-2" />
                   Share
