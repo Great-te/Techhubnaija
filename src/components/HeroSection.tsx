@@ -5,7 +5,9 @@ import { Truck, ShieldCheck, Headphones, Zap, ArrowLeft, ArrowRight, ChevronRigh
 import { useNavigate } from "react-router-dom";
 import laptopImage from "@/assets/laptop-gaming.jpg";
 import phoneImage from "@/assets/iphone-latest.jpg";
-import cameraImage from "@/assets/camera-dslr.jpg";
+const televisionImage = "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=1200&q=85";
+const refrigeratorImage = "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=1200&q=85";
+const solarImage = "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=85";
 
 const slides = [
   {
@@ -31,31 +33,51 @@ const slides = [
     accent: "from-zinc-950 via-slate-900 to-violet-950",
   },
   {
-    eyebrow: "Create without limits",
-    title: "Build your studio. Capture every moment.",
-    description: "Shop cameras and creator equipment for photography, streaming, podcasting and production.",
-    image: cameraImage,
-    imageAlt: "Professional DSLR camera",
-    tag: "Cameras & creator gear",
-    action: "Explore cameras",
-    category: "cameras",
-    accent: "from-neutral-950 via-stone-900 to-amber-950",
+    eyebrow: "Entertainment at home",
+    title: "Bring the big-screen experience home.",
+    description: "Explore smart TVs, home theatre systems and entertainment essentials for every room.",
+    image: televisionImage,
+    imageAlt: "Large modern television in a living room",
+    tag: "Televisions & entertainment",
+    action: "Shop televisions",
+    category: "televisions",
+    accent: "from-slate-950 via-indigo-950 to-blue-950",
+  },
+  {
+    eyebrow: "Make home life easier",
+    title: "Upgrade your home with dependable appliances.",
+    description: "Discover refrigerators, freezers and practical home appliances for everyday living.",
+    image: refrigeratorImage,
+    imageAlt: "Modern refrigerator",
+    tag: "Refrigerators & appliances",
+    action: "Shop appliances",
+    category: "appliances",
+    accent: "from-zinc-950 via-emerald-950 to-teal-950",
+  },
+  {
+    eyebrow: "Stay powered, wherever you are",
+    title: "Explore solar and backup power solutions.",
+    description: "Find solar panels, inverters, batteries and power accessories for home and business.",
+    image: solarImage,
+    imageAlt: "Solar panels under sunlight",
+    tag: "Solar & power",
+    action: "Explore solar",
+    category: "solar",
+    accent: "from-stone-950 via-amber-950 to-orange-950",
   },
 ];
 
 const HeroSection = () => {
   const navigate = useNavigate();
   const [activeSlide, setActiveSlide] = useState(0);
-  const [paused, setPaused] = useState(false);
   const slide = slides[activeSlide];
 
   useEffect(() => {
-    if (paused) return;
     const timer = window.setInterval(() => {
       setActiveSlide((current) => (current + 1) % slides.length);
     }, 5500);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, []);
 
   const goTo = (index: number) => setActiveSlide((index + slides.length) % slides.length);
 
@@ -63,8 +85,6 @@ const HeroSection = () => {
     <section className="bg-background">
       <div
         className="relative isolate overflow-hidden bg-slate-950 text-white"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
         aria-roledescription="carousel"
         aria-label="Featured TechHub Naija collections"
       >
