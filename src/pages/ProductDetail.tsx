@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -10,7 +10,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
-import { useNavigate } from "react-router-dom";
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -42,7 +41,7 @@ const ProductDetail = () => {
       navigate("/auth?redirect=/cart");
       return;
     }
-    for (let i = 0; i < quantity; i++) await addToCart(product.id);
+    await addToCart(product.id, quantity);
     toast({ title: "Added to cart", description: `${quantity} × ${product.name} added to your cart.` });
     navigate("/cart");
   };
