@@ -15,13 +15,8 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-// Always send auth emails back to the live site (not the Lovable preview),
-// except when developing locally.
-const SITE_URL = "https://techhubnaija.vercel.app";
-const getRedirectBase = () => {
-  const host = window.location.hostname;
-  return host === "localhost" || host === "127.0.0.1" ? window.location.origin : SITE_URL;
-};
+// Use the active site origin so local, preview and production email links return correctly.
+const getRedirectBase = () => window.location.origin;
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
