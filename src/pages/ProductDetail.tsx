@@ -145,11 +145,11 @@ const ProductDetail = () => {
             {/* Price */}
             <div className="space-y-2">
               <div className="text-3xl font-bold text-primary">
-                {product.price > 0 ? `₦${product.price.toLocaleString()}` : "Request latest price"}
+                {product.price > 0 ? `₦${product.price.toLocaleString()}` : "Price on enquiry"}
               </div>
               {product.priceNote && <p className="text-sm text-muted-foreground">{product.priceNote}</p>}
               <p className="text-sm text-muted-foreground">
-                Final price, warranty and delivery fee are confirmed before payment.
+                Displayed prices are in Nigerian Naira (₦). Where a listing has no verified local supplier price yet, contact us for a quote. We confirm stock, warranty and delivery before payment.
               </p>
             </div>
 
