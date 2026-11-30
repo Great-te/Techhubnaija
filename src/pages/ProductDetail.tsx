@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -19,6 +19,7 @@ const ProductDetail = () => {
   const navigate = useNavigate();
   const [quantity, setQuantity] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
+  useEffect(() => setSelectedImage(0), [id]);
 
   if (!product) {
     return (
@@ -35,7 +36,14 @@ const ProductDetail = () => {
     );
   }
 
+  const productImages = product.gallery?.length ? product.gallery : [product.image];
+  const activeImage = productImages[selectedImage] || product.image;
+
   const handleAddToCart = async () => {
+    if (product.price <= 0) {
+      window.open(`https://wa.me/2348165772892?text=${encodeURIComponent(`Hello TechHub Naija, please send me the current price and availability for ${product.name}.`)}`, "_blank", "noopener,noreferrer");
+      return;
+    }
     if (!user) {
       toast({ title: "Sign in required", description: "Create an account or sign in to continue." });
       navigate("/auth?redirect=/cart");
@@ -87,30 +95,40 @@ const ProductDetail = () => {
           <div className="space-y-4">
             <div className="aspect-square bg-card rounded-lg overflow-hidden">
               <img
-                src={product.image}
-                alt={product.name}
+                src={activeImage}
+                alt={`${product.name} product view ${selectedImage + 1}`}
                 className="w-full h-full object-cover"
               />
             </div>
             
-            {/* Thumbnail images - showing same image for now */}
-            <div className="flex gap-2">
-              {[...Array(4)].map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setSelectedImage(index)}
-                  className={`w-20 h-20 rounded-lg overflow-hidden border-2 ${
-                    selectedImage === index ? "border-primary" : "border-border"
-                  }`}
-                >
-                  <img
-                    src={product.image}
-                    alt={`${product.name} view ${index + 1}`}
-                    className="w-full h-full object-cover"
-                  />
-                </button>
-              ))}
-            </div>
+            {productImages.length > 1 && (
+              <div className="flex gap-2 overflow-x-auto pb-1">
+                {productImages.map((image, index) => (
+                  <button
+                    key={image}
+                    type="button"
+                    onClick={() => setSelectedImage(index)}
+                    aria-label={`Show ${product.name} image ${index + 1}`}
+                    aria-pressed={selectedImage === index}
+                    className={`h-20 w-20 flex-shrink-0 rounded-lg overflow-hidden border-2 ${
+                      selectedImage === index ? "border-primary" : "border-border"
+                    }`}
+                  >
+                    <img
+                      src={image}
+                      alt={`${product.name} gallery view ${index + 1}`}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+            {product.gallery?.length ? (
+              <p className="text-xs text-muted-foreground">
+                Reference product photos. Exact brand, finish and configuration are confirmed with the supplier.
+              </p>
+            ) : null}
           </div>
 
           {/* Product Info */}
@@ -193,7 +211,7 @@ const ProductDetail = () => {
                 disabled={!product.inStock}
               >
                 <ShoppingCart className="w-4 h-4 mr-2" />
-                {product.price > 0 ? `Add to Cart - ₦${(product.price * quantity).toLocaleString()}` : "Add to Cart — confirm price"}
+                {product.price > 0 ? `Add to Cart - ₦${(product.price * quantity).toLocaleString()}` : "Request Price on WhatsApp"}
               </Button>
               
               <div className="flex gap-3">
