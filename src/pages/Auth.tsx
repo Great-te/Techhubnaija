@@ -149,10 +149,13 @@ const Auth = () => {
                     <Input
                       id="signup-password"
                       type="password"
+                      minLength={6}
+                      autoComplete="new-password"
                       value={signUpData.password}
                       onChange={(e) => setSignUpData(prev => ({ ...prev, password: e.target.value }))}
                       required
                     />
+                    <p className="text-xs text-muted-foreground">Use at least 6 characters. Choose a password that is difficult for others to guess.</p>
                   </div>
                   <Button type="submit" className="w-full" disabled={isSubmitting}>
                     {isSubmitting && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
