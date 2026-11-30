@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import ProductCard from "@/components/ProductCard";
 import Footer from "@/components/Footer";
+import FounderProfile from "@/components/FounderProfile";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { products, categories } from "@/data/products";
@@ -141,6 +142,7 @@ const Index = () => {
         </div>
       </section>
 
+      <FounderProfile />
       <Footer />
     </div>
   );
