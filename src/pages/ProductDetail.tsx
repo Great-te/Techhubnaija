@@ -42,7 +42,6 @@ const ProductDetail = () => {
       return;
     }
     await addToCart(product.id, quantity);
-    toast({ title: "Added to cart", description: `${quantity} × ${product.name} added to your cart.` });
     navigate("/cart");
   };
 
