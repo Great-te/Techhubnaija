@@ -9,7 +9,7 @@ const Footer = () => (
           <img src="/favicon.svg" alt="TechHub Naija" className="h-9 w-9" />
           <span className="text-xl font-bold text-foreground">TechHub Naija</span>
         </Link>
-        <p className="text-sm text-muted-foreground">Laptops, smartphones, computers, accessories and professional production equipment. Confirm current price and availability with our team before payment.</p>
+        <p className="text-sm text-muted-foreground">TechHub Naija supplies technology products and equipment for individuals, businesses and creators — from everyday devices and IT accessories to networking and professional livestreaming setups.</p>
       </div>
       <div className="space-y-3">
         <h3 className="font-semibold">Shop</h3>
@@ -23,8 +23,11 @@ const Footer = () => (
         </div>
       </div>
       <div className="space-y-3">
-        <h3 className="font-semibold">Customer information</h3>
+        <h3 className="font-semibold">Our services</h3>
         <div className="flex flex-col items-start gap-2 text-sm text-muted-foreground">
+          <Link to="/?category=streaming#products">Studio & livestreaming gear</Link>
+          <Link to="/?category=network#products">IT and networking solutions</Link>
+          <Link to="/?category=accessories#products">Accessories and peripherals</Link>
           <Link to="/privacy-policy">Privacy policy</Link>
           <Link to="/terms">Terms of service</Link>
           <Link to="/cookies">Cookie policy</Link>
