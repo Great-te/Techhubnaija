@@ -44,7 +44,7 @@ const Checkout = () => {
   if (authLoading || cartLoading) {
     return <div className="min-h-screen flex items-center justify-center"><Loader2 className="h-8 w-8 animate-spin" /></div>;
   }
-  if (!user) return <Navigate to="/auth" replace />;
+  if (!user) return <Navigate to="/auth?redirect=/checkout" replace />;
   if (items.length === 0) return <Navigate to="/cart" replace />;
 
   const subtotal = cartProducts.reduce((sum, item) => sum + ((item.product?.price || 0) * item.quantity), 0);
