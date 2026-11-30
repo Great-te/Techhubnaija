@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Star, Heart, ShoppingCart } from "lucide-react";
+import { Star, ShoppingCart } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
@@ -91,15 +91,6 @@ const ProductCard = ({
               )}
             </div>
 
-            {/* Wishlist */}
-            <Button
-              variant="ghost"
-              size="sm"
-              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white opacity-0 group-hover:opacity-100 transition-opacity"
-              onClick={(e) => e.preventDefault()}
-            >
-              <Heart className="w-4 h-4" />
-            </Button>
           </div>
 
           <div className="p-4 space-y-3">
@@ -108,7 +99,7 @@ const ProductCard = ({
             </h3>
             
             {/* Rating */}
-            <div className="flex items-center gap-1">
+            {reviews > 0 && <div className="flex items-center gap-1">
               <div className="flex">
                 {[...Array(5)].map((_, i) => (
                   <Star 
@@ -118,7 +109,7 @@ const ProductCard = ({
                 ))}
               </div>
               <span className="text-xs text-muted-foreground">({reviews})</span>
-            </div>
+            </div>}
 
             {/* Price */}
             <div className="flex items-center gap-2">
