@@ -87,6 +87,7 @@ import ipadPro from "@/assets/products/ipad-pro.jpg";
 import playstation5 from "@/assets/products/playstation-5.jpg";
 import yamahaPiano from "@/assets/products/yamaha-piano.jpg";
 import acousticGuitar from "@/assets/products/acoustic-guitar.jpg";
+import { extraProducts } from "@/data/extraProducts";
 
 export interface Product {
   priceNote?: string;
@@ -853,25 +854,19 @@ const galleryPools: Record<string, string[]> = {
   ],
 };
 
-export const products: Product[] = catalogueProducts.map((product, index) => {
-  const primaryImage = productImageSet[index] || product.image;
-  const pool = galleryPools[product.category] || [primaryImage, ...productImageSet];
-  const distinctImages = [primaryImage, ...pool.filter((image) => image && image !== primaryImage)]
-    .filter((image, imageIndex, images) => images.indexOf(image) === imageIndex)
-    .slice(0, 4);
-
-  return {
-    ...product,
-    image: primaryImage,
-    gallery: product.gallery?.length
-      ? [...new Set(product.gallery)].slice(0, 4)
-      : distinctImages,
-  };
-});
+export const products: Product[] = [...catalogueProducts, ...extraProducts].map((product) => ({
+  ...product,
+  // Keep each SKU's assigned primary image; never replace it with a different product photo.
+  category: product.category === "phones" && product.brand !== "Apple" ? "android-phones" : product.category,
+  gallery: product.gallery?.length
+    ? [...new Set([product.image, ...product.gallery])].slice(0, 4)
+    : [product.image],
+}));
 
 export const categories = [
   { id: "laptops", name: "Laptops", count: products.filter(p => p.category === "laptops").length },
-  { id: "phones", name: "Smartphones", count: products.filter(p => p.category === "phones").length },
+  { id: "phones", name: "iPhones", count: products.filter(p => p.category === "phones").length },
+  { id: "android-phones", name: "Android Phones", count: products.filter(p => p.category === "android-phones").length },
   { id: "computers", name: "Desktop PCs", count: products.filter(p => p.category === "computers").length },
   { id: "cameras", name: "Cameras", count: products.filter(p => p.category === "cameras").length },
   { id: "network", name: "Network Equipment", count: products.filter(p => p.category === "network").length },
