@@ -8,7 +8,6 @@ import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { toast } from "@/hooks/use-toast";
 
 const Cart = () => {
   const { items, loading, removeFromCart, updateQuantity } = useCart();
@@ -48,13 +47,9 @@ const Cart = () => {
   }).filter(item => item.product);
 
   const total = cartProducts.reduce((sum, item) => sum + (item.product!.price * item.quantity), 0);
+  const hasQuoteItems = cartProducts.some(item => item.product!.price <= 0);
 
-  const handleCheckout = () => {
-    toast({
-      title: "Coming Soon!",
-      description: "Checkout functionality will be available soon. Please email greatenterprise05@gmail.com to confirm current pricing and availability."
-    });
-  };
+
 
   if (items.length === 0) {
     return (
@@ -103,7 +98,7 @@ const Cart = () => {
                         {item.product!.name}
                       </h3>
                       <p className="text-lg font-bold text-primary">
-                        ₦{item.product!.price.toLocaleString()}
+                        {item.product!.price > 0 ? `₦${item.product!.price.toLocaleString()}` : "Price to be confirmed"}
                       </p>
                     </div>
 
@@ -148,7 +143,7 @@ const Cart = () => {
               <CardContent className="space-y-4">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
-                  <span className="font-semibold">₦{total.toLocaleString()}</span>
+                  <span className="font-semibold">{total > 0 ? `₦${total.toLocaleString()}` : "To be confirmed"}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Shipping</span>
@@ -157,13 +152,12 @@ const Cart = () => {
                 <div className="border-t pt-4">
                   <div className="flex justify-between text-lg font-bold">
                     <span>Total</span>
-                    <span>₦{total.toLocaleString()}</span>
+                    <span>{total > 0 ? `₦${total.toLocaleString()}` : "To be confirmed"}</span>
                   </div>
                 </div>
                 
-                <Button className="w-full" size="lg" onClick={handleCheckout}>
-                  Proceed to Checkout
-                </Button>
+                {hasQuoteItems && <p className="text-xs text-muted-foreground">Some items need a current supplier quote. Your order will be submitted as a price-confirmation request.</p>}
+                <Link to="/checkout"><Button className="w-full" size="lg">Proceed to Checkout</Button></Link>
                 
                 <div className="text-center">
                   <p className="text-sm text-muted-foreground">
