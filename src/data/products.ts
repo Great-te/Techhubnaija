@@ -620,21 +620,7 @@ export const products: Product[] = [
     description: "Premium mechanical keyboard with hot-swappable switches and RGB lighting.",
     specifications: ["Hot-swappable switches", "RGB backlight", "Wireless connectivity", "75% compact layout", "4000mAh battery"]
   }
-];
-
-export const categories = [
-  { id: "laptops", name: "Laptops", count: products.filter(p => p.category === "laptops").length },
-  { id: "phones", name: "Smartphones", count: products.filter(p => p.category === "phones").length },
-  { id: "computers", name: "Desktop PCs", count: products.filter(p => p.category === "computers").length },
-  { id: "cameras", name: "Cameras", count: products.filter(p => p.category === "cameras").length },
-  { id: "network", name: "Network Equipment", count: products.filter(p => p.category === "network").length },
-  { id: "audio", name: "Audio & Headphones", count: products.filter(p => p.category === "audio").length },
-  { id: "tablets", name: "Tablets", count: products.filter(p => p.category === "tablets").length },
-  { id: "gaming", name: "Gaming Consoles", count: products.filter(p => p.category === "gaming").length },
-  { id: "accessories", name: "Accessories", count: products.filter(p => p.category === "accessories").length },
-  { id: "streaming", name: "Live Streaming & Studio Equipment", count: products.filter(p => p.category === "streaming").length },,
-
-  // New 2026 Nigeria listings — retail prices are indicative and must be reconfirmed.
+// New 2026 Nigeria listings — retail prices are indicative and must be reconfirmed.
   { id: "thn-laptop-hp-omnibook-x-flip", name: "HP OmniBook X Flip 14 (2026)", price: 1500000, originalPrice: 1550000, image: laptopModern, rating: 0, reviews: 0, badge: "2026 Model", inStock: true, category: "laptops", brand: "HP", priceNote: "Retail listing checked 30 Nov 2026; confirm before payment.", description: "Convertible HP laptop for productivity, study and creative work.", specifications: ["14-inch touchscreen", "Intel processor", "Convertible 2-in-1 design", "Windows 11"] },
   { id: "thn-laptop-hp-14-ep2112wm", name: "HP 14-ep2112wm Laptop", price: 500000, originalPrice: 530000, image: laptopModern, rating: 0, reviews: 0, badge: "Value Laptop", inStock: true, category: "laptops", brand: "HP", priceNote: "Retail listing checked 30 Nov 2026; confirm before payment.", description: "Everyday HP laptop for office work, learning and browsing.", specifications: ["14-inch display", "Intel processor", "SSD storage", "Windows compatible"] },
   { id: "thn-laptop-dell-latitude-3450", name: "Dell Latitude 3450 Core i7 13th Gen, 16GB RAM, 512GB SSD", price: 1725000, image: laptopModern, rating: 0, reviews: 0, badge: "Business", inStock: true, category: "laptops", brand: "Dell", priceNote: "Retail listing checked 30 Nov 2026; confirm before payment.", description: "Business-class Dell laptop for professional workloads.", specifications: ["Intel Core i7 13th Gen", "16GB DDR5 RAM", "512GB SSD", "14-inch display"] },
@@ -656,4 +642,17 @@ export const categories = [
   { id: "thn-stream-hdmi-capture", name: "USB 3.0 HDMI Video Capture Card", price: 0, image: dslrCamera, rating: 0, reviews: 0, badge: "Video Capture", inStock: true, category: "streaming", brand: "TechHub Essentials", priceNote: "Request current price and availability.", description: "Capture HDMI video from cameras and consoles to a computer.", specifications: ["HDMI input", "USB 3.0 output", "Live capture", "Streaming and recording"] },
   { id: "thn-stream-audio-mixer", name: "8-Channel USB Audio Mixer for Live Streaming", price: 0, image: sonyHeadphones, rating: 0, reviews: 0, badge: "Audio Mixing", inStock: true, category: "streaming", brand: "TechHub Essentials", priceNote: "Request current price and availability.", description: "Audio mixer for multi-microphone livestream and podcast setups.", specifications: ["8-channel input", "USB connectivity", "Independent level controls", "Live audio mixing"] },
   { id: "thn-stream-led-panel", name: "Bi-Colour LED Video Light Panel", price: 0, image: cameraImage, rating: 0, reviews: 0, badge: "Studio Lighting", inStock: true, category: "streaming", brand: "TechHub Essentials", priceNote: "Request current price and availability.", description: "Adjustable LED panel for studio video and livestream lighting.", specifications: ["Bi-colour LED", "Adjustable brightness", "Studio lighting", "Video production"] }
+];
+
+export const categories = [
+  { id: "laptops", name: "Laptops", count: products.filter(p => p.category === "laptops").length },
+  { id: "phones", name: "Smartphones", count: products.filter(p => p.category === "phones").length },
+  { id: "computers", name: "Desktop PCs", count: products.filter(p => p.category === "computers").length },
+  { id: "cameras", name: "Cameras", count: products.filter(p => p.category === "cameras").length },
+  { id: "network", name: "Network Equipment", count: products.filter(p => p.category === "network").length },
+  { id: "audio", name: "Audio & Headphones", count: products.filter(p => p.category === "audio").length },
+  { id: "tablets", name: "Tablets", count: products.filter(p => p.category === "tablets").length },
+  { id: "gaming", name: "Gaming Consoles", count: products.filter(p => p.category === "gaming").length },
+  { id: "accessories", name: "Accessories", count: products.filter(p => p.category === "accessories").length },
+  { id: "streaming", name: "Live Streaming & Studio Equipment", count: products.filter(p => p.category === "streaming").length },
 ];
