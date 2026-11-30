@@ -1,4 +1,66 @@
 // Product images imports
+import asset0 from "@/src/assets/camera-dslr.jpg";
+import asset1 from "@/src/assets/iphone-latest.jpg";
+import asset2 from "@/src/assets/laptop-gaming.jpg";
+import asset3 from "@/src/assets/products/4k-monitor.jpg";
+import asset4 from "@/src/assets/products/acoustic-guitar.jpg";
+import asset5 from "@/src/assets/products/airpods-pro.jpg";
+import asset6 from "@/src/assets/products/apple-watch.jpg";
+import asset7 from "@/src/assets/products/canon-eos-r5.jpg";
+import asset8 from "@/src/assets/products/corsair-keyboard.jpg";
+import asset9 from "@/src/assets/products/dell-xps-13.jpg";
+import asset10 from "@/src/assets/products/dji-drone.jpg";
+import asset11 from "@/src/assets/products/drum-kit.jpg";
+import asset12 from "@/src/assets/products/dslr-camera.jpg";
+import asset13 from "@/src/assets/products/echo-dot.jpg";
+import asset14 from "@/src/assets/products/electric-guitar.jpg";
+import asset15 from "@/src/assets/products/external-drive.jpg";
+import asset16 from "@/src/assets/products/fitbit-versa.jpg";
+import asset17 from "@/src/assets/products/galaxy-tab-s9.jpg";
+import asset18 from "@/src/assets/products/gaming-chair.jpg";
+import asset19 from "@/src/assets/products/gaming-console.jpg";
+import asset20 from "@/src/assets/products/gaming-desktop.jpg";
+import asset21 from "@/src/assets/products/gaming-keyboard.jpg";
+import asset22 from "@/src/assets/products/gaming-mouse.jpg";
+import asset23 from "@/src/assets/products/gopro-hero12.jpg";
+import asset24 from "@/src/assets/products/headphones-wireless.jpg";
+import asset25 from "@/src/assets/products/hp-gaming-laptop.jpg";
+import asset26 from "@/src/assets/products/ipad-pro.jpg";
+import asset27 from "@/src/assets/products/iphone-15-pro.jpg";
+import asset28 from "@/src/assets/products/jbl-speaker.jpg";
+import asset29 from "@/src/assets/products/laptop-modern.jpg";
+import asset30 from "@/src/assets/products/lg-oled-tv.jpg";
+import asset31 from "@/src/assets/products/logitech-mouse.jpg";
+import asset32 from "@/src/assets/products/macbook-pro.jpg";
+import asset33 from "@/src/assets/products/mechanical-keyboard.jpg";
+import asset34 from "@/src/assets/products/meta-quest-3.jpg";
+import asset35 from "@/src/assets/products/msi-gaming-laptop.jpg";
+import asset36 from "@/src/assets/products/nikon-z9.jpg";
+import asset37 from "@/src/assets/products/nintendo-switch.jpg";
+import asset38 from "@/src/assets/products/oneplus-12.jpg";
+import asset39 from "@/src/assets/products/pixel-8-pro.jpg";
+import asset40 from "@/src/assets/products/playstation-5.jpg";
+import asset41 from "@/src/assets/products/power-bank.jpg";
+import asset42 from "@/src/assets/products/razer-mouse.jpg";
+import asset43 from "@/src/assets/products/ring-doorbell.jpg";
+import asset44 from "@/src/assets/products/samsung-galaxy-s24.jpg";
+import asset45 from "@/src/assets/products/samsung-tv.jpg";
+import asset46 from "@/src/assets/products/smartphone-modern.jpg";
+import asset47 from "@/src/assets/products/sonos-one.jpg";
+import asset48 from "@/src/assets/products/sony-headphones.jpg";
+import asset49 from "@/src/assets/products/steam-deck.jpg";
+import asset50 from "@/src/assets/products/steelseries-headset.jpg";
+import asset51 from "@/src/assets/products/streaming-mic.jpg";
+import asset52 from "@/src/assets/products/surface-pro.jpg";
+import asset53 from "@/src/assets/products/tablet-modern.jpg";
+import asset54 from "@/src/assets/products/tesla-charger.jpg";
+import asset55 from "@/src/assets/products/usb-drive.jpg";
+import asset56 from "@/src/assets/products/webcam-4k.jpg";
+import asset57 from "@/src/assets/products/wireless-charger.jpg";
+import asset58 from "@/src/assets/products/wireless-router.jpg";
+import asset59 from "@/src/assets/products/xbox-series-x.jpg";
+import asset60 from "@/src/assets/products/yamaha-piano.jpg";
+import asset61 from "@/src/assets/router-wireless.jpg";
 import laptopImage from "@/assets/laptop-gaming.jpg";
 import iphoneImage from "@/assets/iphone-latest.jpg";
 import cameraImage from "@/assets/camera-dslr.jpg";
@@ -44,7 +106,7 @@ export interface Product {
   gallery?: string[];
 }
 
-export const products: Product[] = [
+const catalogueProducts: Product[] = [
   // LAPTOPS (30 products)
   { id: "1",
     name: "MacBook Pro 16\" M3 Pro - 18GB RAM, 512GB SSD, Space Black",
@@ -682,6 +744,89 @@ export const products: Product[] = [
   { id: "thn-appliance-microwave", name: "Panasonic 32L Digital Microwave Oven", price: 295000, image: "https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?auto=format&fit=crop&w=900&q=80", rating: 0, reviews: 0, badge: "Kitchen Appliance", inStock: true, category: "appliances", brand: "Panasonic", priceNote: "Indicative catalogue price; confirm wattage, model and stock.", description: "Digital microwave oven for reheating and everyday kitchen use.", specifications: ["32L capacity class", "Digital controls", "Power rating to be confirmed", "Confirm warranty"] },
   { id: "thn-appliance-blender", name: "Ninja Professional Blender", price: 245000, image: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=900&q=80", rating: 0, reviews: 0, badge: "Kitchen Essentials", inStock: true, category: "appliances", brand: "Ninja", priceNote: "Indicative catalogue price; confirm model and voltage compatibility.", description: "High-speed countertop blender for smoothies, sauces and food preparation.", specifications: ["High-speed blending", "Multiple speed settings", "Jar capacity varies by model", "Confirm voltage and warranty"] },
 ];
+
+// Assign distinct catalogue imagery instead of reusing one generic category photo.
+const productImageSet = [
+  asset0,
+  asset1,
+  asset2,
+  asset3,
+  asset4,
+  asset5,
+  asset6,
+  asset7,
+  asset8,
+  asset9,
+  asset10,
+  asset11,
+  asset12,
+  asset13,
+  asset14,
+  asset15,
+  asset16,
+  asset17,
+  asset18,
+  asset19,
+  asset20,
+  asset21,
+  asset22,
+  asset23,
+  asset24,
+  asset25,
+  asset26,
+  asset27,
+  asset28,
+  asset29,
+  asset30,
+  asset31,
+  asset32,
+  asset33,
+  asset34,
+  asset35,
+  asset36,
+  asset37,
+  asset38,
+  asset39,
+  asset40,
+  asset41,
+  asset42,
+  asset43,
+  asset44,
+  asset45,
+  asset46,
+  asset47,
+  asset48,
+  asset49,
+  asset50,
+  asset51,
+  asset52,
+  asset53,
+  asset54,
+  asset55,
+  asset56,
+  asset57,
+  asset58,
+  asset59,
+  asset60,
+  asset61,
+  "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=900&q=80",
+  "https://minhacasasolar.fbitsstatic.net/img/p/painel-solar-monocristalino-550w-half-cell-renepv-zjnac-550m-84174/270680-1.jpg?h=400&v=202602141538&w=400",
+  "https://www.nrjsolaires.com/cdn/shop/products/onduleur-hybride-5000va-mppt-felicity-345603.jpg?v=1616250181",
+  "https://cdn.27.ua/sc--media--prod/default/a2/19/76/a21976ab-4d47-4132-91cc-6e65c24a4692.jpg",
+  "https://images.unsplash.com/photo-1631545806609-4b6b4f0a2b5a?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=900&q=80"
+];
+
+export const products: Product[] = catalogueProducts.map((product, index) => ({
+  ...product,
+  image: productImageSet[index] || product.image,
+}));
 
 export const categories = [
   { id: "laptops", name: "Laptops", count: products.filter(p => p.category === "laptops").length },
