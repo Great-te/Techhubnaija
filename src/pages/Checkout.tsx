@@ -48,7 +48,6 @@ const Checkout = () => {
   if (items.length === 0) return <Navigate to="/cart" replace />;
 
   const subtotal = cartProducts.reduce((sum, item) => sum + ((item.product?.price || 0) * item.quantity), 0);
-  const needsQuote = cartProducts.some(item => !item.product || item.product.price <= 0);
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -131,7 +130,7 @@ const Checkout = () => {
             <CardContent className="space-y-4">
               {cartProducts.map(item => <div key={item.id} className="flex justify-between gap-4 text-sm"><span>{item.product!.name} × {item.quantity}</span><span className="font-medium whitespace-nowrap">{item.product!.price > 0 ? `₦${(item.product!.price * item.quantity).toLocaleString()}` : "Quote required"}</span></div>)}
               <div className="border-t pt-4 flex justify-between font-semibold"><span>Known subtotal</span><span>₦{subtotal.toLocaleString()}</span></div>
-              {needsQuote && <p className="text-sm text-amber-700 bg-amber-50 rounded-lg p-3">One or more products need a current supplier quote. Your request will be saved as awaiting price confirmation.</p>}
+              <p className="text-sm text-amber-700 bg-amber-50 rounded-lg p-3">Stock and final prices are confirmed by our team after your request. No payment is collected until we confirm the order.</p>
               <p className="text-xs text-muted-foreground">No payment is collected on this page. TechHub Naija will confirm availability, warranty, delivery fee and final price before payment.</p>
             </CardContent>
           </Card>
