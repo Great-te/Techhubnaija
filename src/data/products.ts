@@ -609,18 +609,20 @@ export const products: Product[] = [
   {
     id: "40",
     name: "Keychron K2 V2 - Wireless Mechanical Keyboard, RGB Backlight, Hot-swappable",
-    price: 125000,
+    price: 0,
     image: mechanicalKeyboard,
     rating: 4.7,
     reviews: 789,
     badge: "Mechanical",
     inStock: true,
     category: "accessories",
+    priceNote: "Legacy listing — request a current supplier quote before purchase.",
     brand: "Keychron",
     description: "Premium mechanical keyboard with hot-swappable switches and RGB lighting.",
     specifications: ["Hot-swappable switches", "RGB backlight", "Wireless connectivity", "75% compact layout", "4000mAh battery"]
-  }
-// New 2026 Nigeria listings — retail prices are indicative and must be reconfirmed.
+  },
+
+  // New 2026 Nigeria listings — retail prices are indicative and must be reconfirmed.
   { id: "thn-laptop-hp-omnibook-x-flip", name: "HP OmniBook X Flip 14 (2026)", price: 1500000, originalPrice: 1550000, image: laptopModern, rating: 0, reviews: 0, badge: "2026 Model", inStock: true, category: "laptops", brand: "HP", priceNote: "Retail listing checked 30 Nov 2026; confirm before payment.", description: "Convertible HP laptop for productivity, study and creative work.", specifications: ["14-inch touchscreen", "Intel processor", "Convertible 2-in-1 design", "Windows 11"] },
   { id: "thn-laptop-hp-14-ep2112wm", name: "HP 14-ep2112wm Laptop", price: 500000, originalPrice: 530000, image: laptopModern, rating: 0, reviews: 0, badge: "Value Laptop", inStock: true, category: "laptops", brand: "HP", priceNote: "Retail listing checked 30 Nov 2026; confirm before payment.", description: "Everyday HP laptop for office work, learning and browsing.", specifications: ["14-inch display", "Intel processor", "SSD storage", "Windows compatible"] },
   { id: "thn-laptop-dell-latitude-3450", name: "Dell Latitude 3450 Core i7 13th Gen, 16GB RAM, 512GB SSD", price: 1725000, image: laptopModern, rating: 0, reviews: 0, badge: "Business", inStock: true, category: "laptops", brand: "Dell", priceNote: "Retail listing checked 30 Nov 2026; confirm before payment.", description: "Business-class Dell laptop for professional workloads.", specifications: ["Intel Core i7 13th Gen", "16GB DDR5 RAM", "512GB SSD", "14-inch display"] },
