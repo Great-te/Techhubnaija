@@ -19,7 +19,7 @@ export default function NavigationProgress() {
       setActive(false);
       stopTabSpinner();
       timerRef.current = undefined;
-    }, 1300);
+    }, 1800);
   }, []);
 
   useLayoutEffect(() => {
@@ -33,10 +33,18 @@ export default function NavigationProgress() {
   }, [location.pathname, location.search, location.hash, activateProgress]);
 
   useEffect(() => {
-    const handleDocumentClick = () => activateProgress();
+    // Start immediately on mouse, touch, pen, and keyboard activation.
+    const handlePointerDown = () => activateProgress();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Enter" || event.key === " ") activateProgress();
+    };
 
-    document.addEventListener("click", handleDocumentClick, true);
-    return () => document.removeEventListener("click", handleDocumentClick, true);
+    document.addEventListener("pointerdown", handlePointerDown, true);
+    document.addEventListener("keydown", handleKeyDown, true);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown, true);
+      document.removeEventListener("keydown", handleKeyDown, true);
+    };
   }, [activateProgress]);
 
   useEffect(() => {
