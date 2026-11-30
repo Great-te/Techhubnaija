@@ -1,4 +1,4 @@
-import { Mail, MapPin } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Footer = () => (
@@ -36,6 +36,10 @@ const Footer = () => (
         <div className="flex items-start gap-3 text-sm text-muted-foreground">
           <Mail className="mt-0.5 h-4 w-4" />
           <a href="mailto:greatenterprise05@gmail.com" className="hover:text-primary">greatenterprise05@gmail.com</a>
+        </div>
+        <div className="flex items-start gap-3 text-sm text-muted-foreground">
+          <Phone className="mt-0.5 h-4 w-4" />
+          <div className="flex flex-col gap-1"><a href="tel:+2348165772892" className="hover:text-primary">+234 816 577 2892</a><a href="https://wa.me/2348165772892" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Chat on WhatsApp</a></div>
         </div>
         <div className="flex items-start gap-3 text-sm text-muted-foreground">
           <MapPin className="mt-0.5 h-4 w-4" />
