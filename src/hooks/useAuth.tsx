@@ -57,7 +57,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
     if (error) {
       toast({
-        title: "Sign Up Failed",
+        title: error.code === "weak_password" ? "Choose a stronger password" : "Sign Up Failed",
         description: error.message,
         variant: "destructive"
       });
