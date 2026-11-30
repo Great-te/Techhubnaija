@@ -1,80 +1,212 @@
 # TechHub Naija
 
-TechHub Naija is a Nigerian technology retail and solutions hub for individuals, businesses and creators. It supplies devices, IT and networking equipment, accessories, and livestreaming/studio gear, with practical product-selection and setup guidance.
+A modern Nigerian e-commerce storefront for discovering and purchasing technology products, devices, accessories, networking equipment, and audio/video gear.
 
-## Features
+**Live website:** https://techhubnaija.vercel.app  
+**Source code:** https://github.com/Great-te/Techhubnaija
 
-- Responsive catalogue for laptops, smartphones, computers, cameras, networking devices, audio, tablets, gaming and accessories.
-- Product details, category/search navigation and customer shopping cart.
-- Customer registration, email/password sign-in, session persistence and password reset with Supabase Auth.
-- 61 catalogue items across laptops, phones, computers, cameras, networking, audio, tablets, gaming, accessories and live-streaming equipment.
-- All 61 catalogue listings display a Nigerian-naira price. Some are supplier references and the remaining 16 are clearly labelled as indicative estimates pending supplier confirmation.
-- Customer checkout and server-side order creation through a Supabase Edge Function.\n- Supabase Postgres tables for products, profiles, carts, orders and contact messages.
-- Row Level Security (RLS) to isolate customer profiles, carts and orders.
-- Animated in-page loading states and a canvas-driven favicon spinner for Supabase requests.
-- Vercel-ready single-page application routing.
+## Overview
 
-## Stack
+TechHub Naija is a responsive single-page web application built for customers browsing technology products online. It includes:
 
-React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Router and Supabase.
+- Product catalogue with categories, search, product details, and Nigerian-naira pricing.
+- Shopping cart and customer checkout flow.
+- Customer registration, sign-in, persistent sessions, and password recovery.
+- Supabase integration for authentication and application data.
+- Customer profiles, carts, orders, and contact enquiries.
+- Responsive layouts for desktop, tablet, and mobile screens.
+- Vercel deployment support.
 
-## Local development
+The catalogue currently contains 61 product listings. Some prices are supplier references; 16 listings are marked as indicative estimates and should be confirmed with the supplier before purchase.
 
-Requirements: Node.js 20+ and npm.
+## Technology stack
+
+| Technology | Purpose |
+| --- | --- |
+| React 18 | User interface |
+| TypeScript | Application language and type safety |
+| Vite | Development server and production build |
+| Node.js | JavaScript runtime used by the development tools |
+| npm | Dependency and package management |
+| Tailwind CSS | Styling |
+| React Router | Client-side navigation |
+| Supabase | Authentication, PostgreSQL database, and backend services |
+| Vercel | Hosting and deployment |
+
+**Python is not required.** This repository is a React/TypeScript application and does not currently use a Python backend.
+
+## Requirements
+
+Install these before starting:
+
+1. **Node.js 20 or later (LTS recommended).** Download it from https://nodejs.org.
+2. **Visual Studio Code.** Download it from https://code.visualstudio.com.
+3. **Git.** Download it from https://git-scm.com.
+
+Installing Node.js also installs npm. Verify both in a terminal:
+
+```bash
+node --version
+npm --version
+git --version
+```
+
+## Run the project locally in Visual Studio Code
+
+### 1. Clone the repository
+
+Open PowerShell, Command Prompt, or the VS Code terminal and run:
 
 ```bash
 git clone https://github.com/Great-te/Techhubnaija.git
 cd Techhubnaija
-npm install
-npm run dev
 ```
 
-The Vite development server uses port 8080 by default.
+### 2. Open the project in VS Code
 
-## Environment variables
+From the project folder, run:
 
-The app connects directly to the TechHub Naija Supabase project. Keep local `.env` files untracked; set these browser-safe values in Vercel Project Settings → Environment Variables:
+```bash
+code .
+```
+
+If the `code` command is not recognised, open Visual Studio Code manually and choose **File → Open Folder**, then select the `Techhubnaija` folder.
+
+### 3. Install dependencies
+
+In the VS Code terminal, make sure you are inside the project folder and run:
+
+```bash
+npm install
+```
+
+This installs the packages listed in `package.json`.
+
+### 4. Configure Supabase
+
+Create a local environment file by copying the example:
+
+**Windows PowerShell:**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+**macOS / Linux:**
+
+```bash
+cp .env.example .env
+```
+
+Open `.env` in VS Code and set the project URL and your Supabase publishable key:
 
 ```env
 VITE_SUPABASE_URL=https://jqvlukbigjaeqsrgculs.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
 ```
 
-Never put a Supabase secret/service-role key in browser code or any `VITE_*` variable.
+Get the publishable key from the TechHub Naija project in the Supabase Dashboard under **Project Settings → API Keys**. Use the publishable key (or the legacy anon key if your project still uses it). Do not use a secret key or service-role key in this frontend application.
 
-## Database
+The local `.env` file is ignored by Git and must not be committed.
 
-- `products`: catalogue, prices, stock and product metadata.
-- `profiles`: customer profile linked to Supabase Auth.
-- `cart`: per-customer cart items.
-- `orders`: customer order records and item snapshots.
-- `contact_messages`: customer enquiries.
+### 5. Start the development server
 
-RLS is enabled on every exposed table. Active products are publicly readable; profile, cart and order reads are restricted to the authenticated owner. Contact messages accept validated public inserts.
+```bash
+npm run dev
+```
 
-## Checks
+Open the local address printed in the terminal. The Vite configuration uses port **8080** by default, usually:
+
+http://localhost:8080
+
+Keep the terminal running while you work. Press `Ctrl + C` to stop the server.
+
+## Available commands
+
+Run these commands from the repository folder:
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Starts the local development server |
+| `npm run build` | Creates an optimised production build |
+| `npm run build:dev` | Creates a development-mode build |
+| `npm run preview` | Serves the production build locally for review |
+| `npm run lint` | Runs ESLint checks |
+
+Before publishing changes, run:
 
 ```bash
 npm run lint
 npm run build
-npm run preview
 ```
 
-## Vercel deployment
+## Supabase configuration
 
-1. Import this repository into Vercel and select the Vite preset.
-2. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` if overriding the built-in defaults.
-3. Deploy the `main` branch.
-4. In Supabase Authentication → URL Configuration, set Site URL to `https://techhubnaija.vercel.app` and add `https://techhubnaija.vercel.app/**` to the Redirect URLs allowlist. Remove obsolete Lovable redirect entries.
-5. Configure SMTP/email delivery for customer confirmation and password-reset emails.
+TechHub Naija uses this Supabase project:
 
-## Pricing and availability
+- **Project name:** API
+- **Project reference:** `jqvlukbigjaeqsrgculs`
+- **Project URL:** https://jqvlukbigjaeqsrgculs.supabase.co
 
-Device prices and stock can change frequently. Confirm the final price, condition, warranty and availability before payment. Update catalogue records in Supabase `products`; use `price_last_verified_at` and `price_note` to record price freshness.
+The application uses Supabase for authentication and data services. The database includes application data for products, customer profiles, carts, orders, and contact messages. Row Level Security (RLS) policies are used to protect customer-specific records.
 
-## Security
+For authentication redirects, configure the Supabase Dashboard under **Authentication → URL Configuration**:
 
-- Do not commit local `.env` files.
-- Never expose secret/service-role keys in the browser.
-- Keep RLS enabled and review policies whenever the schema changes.
-- Payment provider credentials belong in server-side secrets, never frontend source.
+- Site URL: `https://techhubnaija.vercel.app`
+- Redirect URL: `https://techhubnaija.vercel.app/**`
+
+If you use a different deployment domain, add that domain to the redirect allowlist as well.
+
+## Deploy to Vercel
+
+1. Sign in to https://vercel.com.
+2. Choose **Add New → Project** and import `Great-te/Techhubnaija` from GitHub.
+3. Use the Vite framework preset. The build command is `npm run build`; the output directory is `dist`.
+4. Add these environment variables in the Vercel project settings:
+
+   ```env
+   VITE_SUPABASE_URL=https://jqvlukbigjaeqsrgculs.supabase.co
+   VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
+   ```
+
+5. Deploy the project. Future pushes to the connected production branch will trigger deployments when Git integration is enabled.
+
+Do not add Supabase secret or service-role keys to Vercel environment variables that are exposed to browser code (including variables beginning with `VITE_`).
+
+## Project structure
+
+```text
+Techhubnaija/
+├── public/                  # Static assets and site icons
+├── src/
+│   ├── components/          # Reusable interface components
+│   ├── data/                # Product and application data
+│   ├── hooks/               # Reusable React hooks
+│   ├── integrations/
+│   │   └── supabase/        # Supabase client and database types
+│   ├── lib/                 # Shared utilities
+│   └── pages/               # Application pages and routes
+├── .env.example             # Environment variable template
+├── .gitignore               # Files excluded from Git
+├── package.json             # Scripts and dependencies
+├── tsconfig.json             # TypeScript configuration
+└── vite.config.ts            # Vite configuration
+```
+
+## Product pricing and availability
+
+Prices and stock may change. Confirm the final price, product condition, warranty, and availability with the seller before payment. Catalogue records are managed through the Supabase database.
+
+## Security and contribution notes
+
+- Never commit `.env` or other files containing private credentials.
+- Never place Supabase secret/service-role keys in frontend code.
+- Keep Row Level Security enabled and review database policies when changing access rules.
+- Do not commit generated build output or local dependency folders.
+- Make changes on a feature branch where practical, test them locally, and open a pull request for review.
+
+## Maintainer
+
+TechHub Naija is maintained by **Great Media Enterprise**.
+
+Website: https://greatmediaenterprise.vercel.app
