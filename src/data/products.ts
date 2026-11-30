@@ -823,10 +823,51 @@ const productImageSet = [
   "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=900&q=80"
 ];
 
-export const products: Product[] = catalogueProducts.map((product, index) => ({
-  ...product,
-  image: productImageSet[index] || product.image,
-}));
+// Every product detail page gets a four-image gallery with distinct image files.
+// The catalogue currently has one verified primary image for most SKUs; the additional
+// category images are illustrative views and must not be represented as exact model photos.
+const galleryPools: Record<string, string[]> = {
+  laptops: [asset32, asset9, asset29, asset25, asset35, asset52, asset2, asset3, asset20, asset18],
+  phones: [asset27, asset44, asset39, asset38, asset1, asset46, asset17, asset26, asset53, asset6],
+  computers: [asset20, asset19, asset40, asset59, asset49, asset37, asset34, asset18],
+  cameras: [asset7, asset36, asset12, asset23, asset10, asset0, asset43, asset56],
+  audio: [asset28, asset47, asset48, asset24, asset50, asset51, asset5, asset14],
+  streaming: [asset51, asset56, asset28, asset0, asset7, asset23, asset10, asset43],
+  televisions: [
+    "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1574716344651-8d9d6a5f6e3f?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1461151304267-38535e780c79?auto=format&fit=crop&w=900&q=80",
+  ],
+  appliances: [
+    "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?auto=format&fit=crop&w=900&q=80",
+  ],
+  solar: [
+    "https://minhacasasolar.fbitsstatic.net/img/p/painel-solar-monocristalino-550w-half-cell-renepv-zjnac-550m-84174/270680-1.jpg?h=400&v=202602141538&w=400",
+    "https://stanificentcommerce.com/uploads/instances/3023de5bf3488ba35fb0bbcb1bc5bd6b/media/africell-550watts-mono-solar-panel-2.png",
+    "https://cdn.salla.sa/NZyXm/b7e7a0c-07e7-434f-96ab-37ee2a0a26c1-1000x1000-Qho5OFj9M0ZBDGhsELsjBFx74taWV5TR9ZQBXPqg.jpg",
+    "https://www.zhooma.com/media/cache/4f/78/4f78940ebbd3b17a415c9f87ba068a81.webp",
+  ],
+};
+
+export const products: Product[] = catalogueProducts.map((product, index) => {
+  const primaryImage = productImageSet[index] || product.image;
+  const pool = galleryPools[product.category] || [primaryImage, ...productImageSet];
+  const distinctImages = [primaryImage, ...pool.filter((image) => image && image !== primaryImage)]
+    .filter((image, imageIndex, images) => images.indexOf(image) === imageIndex)
+    .slice(0, 4);
+
+  return {
+    ...product,
+    image: primaryImage,
+    gallery: product.gallery?.length
+      ? [...new Set(product.gallery)].slice(0, 4)
+      : distinctImages,
+  };
+});
 
 export const categories = [
   { id: "laptops", name: "Laptops", count: products.filter(p => p.category === "laptops").length },
