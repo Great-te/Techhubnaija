@@ -14,7 +14,7 @@ const HeroSection = () => {
           <div className="space-y-8">
             <div className="space-y-4">
               <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/20">
-                🔥 New Arrivals - Up to 40% Off
+                New arrivals across technology categories
               </Badge>
               <h1 className="text-4xl lg:text-6xl font-bold text-foreground leading-tight">
                 Tech That 
@@ -22,8 +22,7 @@ const HeroSection = () => {
                 <br />Your Dreams
               </h1>
               <p className="text-lg text-muted-foreground max-w-md">
-                Discover premium laptops, smartphones, cameras, and tech accessories. 
-                Fast delivery across Nigeria with authentic products and warranty.
+                Shop laptops, smartphones, computers, cameras, networking gear and professional live-streaming equipment. Confirm current price, stock and warranty before payment.
               </p>
             </div>
 
@@ -53,8 +52,8 @@ const HeroSection = () => {
                   <Truck className="w-5 h-5 text-primary" />
                 </div>
                 <div>
-                  <p className="font-medium text-foreground text-sm">Free Delivery</p>
-                  <p className="text-xs text-muted-foreground">Lagos & Abuja</p>
+                  <p className="font-medium text-foreground text-sm">Delivery Options</p>
+                  <p className="text-xs text-muted-foreground">Across Nigeria</p>
                 </div>
               </div>
 
@@ -63,8 +62,8 @@ const HeroSection = () => {
                   <Shield className="w-5 h-5 text-success" />
                 </div>
                 <div>
-                  <p className="font-medium text-foreground text-sm">2 Year Warranty</p>
-                  <p className="text-xs text-muted-foreground">All products</p>
+                  <p className="font-medium text-foreground text-sm">Warranty</p>
+                  <p className="text-xs text-muted-foreground">Eligible products</p>
                 </div>
               </div>
 
@@ -73,8 +72,8 @@ const HeroSection = () => {
                   <Headphones className="w-5 h-5 text-accent" />
                 </div>
                 <div>
-                  <p className="font-medium text-foreground text-sm">24/7 Support</p>
-                  <p className="text-xs text-muted-foreground">Expert help</p>
+                  <p className="font-medium text-foreground text-sm">Product Support</p>
+                  <p className="text-xs text-muted-foreground">Friendly assistance</p>
                 </div>
               </div>
 
@@ -83,8 +82,8 @@ const HeroSection = () => {
                   <Zap className="w-5 h-5 text-tech-orange" />
                 </div>
                 <div>
-                  <p className="font-medium text-foreground text-sm">Fast Setup</p>
-                  <p className="text-xs text-muted-foreground">Ready to use</p>
+                  <p className="font-medium text-foreground text-sm">Order Support</p>
+                  <p className="text-xs text-muted-foreground">Help with your order</p>
                 </div>
               </div>
             </div>
@@ -105,16 +104,16 @@ const HeroSection = () => {
               <div className="flex items-center gap-3">
                 <div className="w-3 h-3 bg-success rounded-full animate-pulse"></div>
                 <div>
-                  <p className="text-xs font-medium text-foreground">Live</p>
-                  <p className="text-xs text-muted-foreground">1,247 shopping now</p>
+                  <p className="text-xs font-medium text-foreground">TechHub Naija</p>
+                  <p className="text-xs text-muted-foreground">Technology store</p>
                 </div>
               </div>
             </div>
 
             <div className="absolute -bottom-4 -right-4 bg-card border border-border rounded-xl p-4 shadow-medium z-20">
               <div>
-                <p className="text-xs text-muted-foreground">Starting from</p>
-                <p className="text-lg font-bold text-foreground">₦450,000</p>
+                <p className="text-xs text-muted-foreground">Need a current price?</p>
+                <p className="text-lg font-bold text-foreground">Request a quote</p>
               </div>
             </div>
 
