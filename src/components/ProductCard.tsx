@@ -18,6 +18,7 @@ interface ProductCardProps {
   reviews: number;
   badge?: string;
   inStock: boolean;
+  priceNote?: string;
 }
 
 const ProductCard = ({ 
@@ -29,7 +30,8 @@ const ProductCard = ({
   rating, 
   reviews, 
   badge,
-  inStock 
+  inStock,
+  priceNote
 }: ProductCardProps) => {
   const { addToCart } = useCart();
   const { user } = useAuth();
@@ -121,19 +123,21 @@ const ProductCard = ({
             {/* Price */}
             <div className="flex items-center gap-2">
               <span className="text-lg font-bold text-foreground">
-                ₦{price.toLocaleString()}
+                {price > 0 ? `₦${price.toLocaleString()}` : "Request latest price"}
               </span>
-              {originalPrice && (
+              {price > 0 && originalPrice && (
                 <span className="text-sm text-muted-foreground line-through">
                   ₦{originalPrice.toLocaleString()}
                 </span>
               )}
             </div>
 
+            {priceNote && <p className="text-xs text-muted-foreground">{priceNote}</p>}
+
             {/* Stock Status */}
             <div className="flex items-center justify-between">
               <span className={`text-xs font-medium ${inStock ? 'text-success' : 'text-destructive'}`}>
-                {inStock ? 'In Stock' : 'Out of Stock'}
+                {inStock ? 'Availability confirmed before payment' : 'Currently unavailable'}
               </span>
             </div>
           </div>
