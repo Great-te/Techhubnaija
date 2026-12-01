@@ -62,6 +62,10 @@ export default function NavigationProgress() {
     stopTabSpinner();
   }, []);
 
-  // Loading feedback is shown only in the browser-tab favicon, never over the page.
-  return null;
+  // Keep the slim colored progress line on the page; the rotating icon stays in the browser tab.
+  return (
+    <div className={`navigation-progress-track ${active ? "is-active" : ""}`} aria-hidden="true">
+      <span className="navigation-progress-bar" />
+    </div>
+  );
 }
