@@ -23,12 +23,12 @@ function drawFrame(timestamp: number) {
   // Rotate the actual TechHub chip favicon.
   context.save();
   context.translate(32, 32);
-  context.rotate(-(elapsed / 1200) * Math.PI * 2);
+  context.rotate(-(elapsed / 700) * Math.PI * 2);
   context.drawImage(iconImage, -25, -25, 50, 50);
   context.restore();
 
   // Draw a slim cyan activity arc around the rotating favicon.
-  const start = -(elapsed / 850) * Math.PI * 2;
+  const start = -(elapsed / 700) * Math.PI * 2;
   context.lineWidth = 3;
   context.lineCap = "round";
   context.strokeStyle = "#22d3ee";
