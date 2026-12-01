@@ -51,7 +51,7 @@ export default function NavigationProgress() {
       faviconTimerRef.current = window.setTimeout(() => {
         stopTabSpinner();
         faviconTimerRef.current = undefined;
-      }, 900);
+      }, 1500);
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (!event.repeat && (event.key === "Enter" || event.key === " ")) {
@@ -61,7 +61,7 @@ export default function NavigationProgress() {
         faviconTimerRef.current = window.setTimeout(() => {
           stopTabSpinner();
           faviconTimerRef.current = undefined;
-        }, 900);
+        }, 1500);
       }
     };
     document.addEventListener("pointerdown", handlePointerDown, true);
