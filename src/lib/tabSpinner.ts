@@ -22,7 +22,7 @@ function drawFrame(timestamp: number) {
   context.arc(32, 32, 23, 0, Math.PI * 2);
   context.stroke();
 
-  const start = (elapsed / 650) * Math.PI * 2;
+  const start = -(elapsed / 650) * Math.PI * 2;
   context.strokeStyle = "#22d3ee";
   context.beginPath();
   context.arc(32, 32, 23, start, start + Math.PI * 1.35);
