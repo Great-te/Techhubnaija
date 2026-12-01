@@ -52,7 +52,7 @@ export default function ChatWidget() {
   return (
     <div className="fixed bottom-5 right-5 z-[90] flex flex-col items-end gap-3">
       {open && (
-        <section className="flex h-[min( min(620px,calc(100dvh-110px)),560px)] w-[min( calc(100vw-32px),380px)] flex-col overflow-hidden rounded-2xl border bg-background shadow-2xl" aria-label="TechHub Naija chat assistant">
+        <section className="flex h-[min(560px,calc(100dvh-110px))] w-[min(380px,calc(100vw-32px))] flex-col overflow-hidden rounded-2xl border bg-background shadow-2xl" aria-label="TechHub Naija chat assistant">
           <header className="flex items-center justify-between bg-primary px-4 py-4 text-primary-foreground">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15"><Bot className="h-5 w-5" /></span>
