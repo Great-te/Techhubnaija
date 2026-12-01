@@ -18,10 +18,26 @@ import ResetPassword from "./pages/ResetPassword";
 import Cookies from "./pages/Cookies";
 import NotFound from "./pages/NotFound";
 import NavigationProgress from "./components/NavigationProgress";
+import { useEffect } from "react";
 
 const queryClient = new QueryClient();
 
-const App = () => (
+const App = () => {
+  useEffect(() => {
+    const handleGlobalClick = () => {
+      const logo = document.querySelector<HTMLElement>("[data-techhub-logo]");
+      if (!logo) return;
+      logo.classList.remove("techhub-logo-spin");
+      // Restart the CSS animation cleanly, even during an active spin.
+      void logo.offsetWidth;
+      logo.classList.add("techhub-logo-spin");
+    };
+
+    document.addEventListener("click", handleGlobalClick);
+    return () => document.removeEventListener("click", handleGlobalClick);
+  }, []);
+
+  return (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <AuthProvider>
@@ -50,6 +66,7 @@ const App = () => (
       </AuthProvider>
     </TooltipProvider>
   </QueryClientProvider>
-);
+  );
+};
 
 export default App;
