@@ -45,13 +45,13 @@ export default function NavigationProgress() {
 
   useEffect(() => {
     const handlePointerDown = () => {
-      activateProgress(650);
+      activateProgress(700);
       startTabSpinner();
       if (faviconTimerRef.current !== undefined) window.clearTimeout(faviconTimerRef.current);
       faviconTimerRef.current = window.setTimeout(() => {
         stopTabSpinner();
         faviconTimerRef.current = undefined;
-      }, 1500);
+      }, 700);
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (!event.repeat && (event.key === "Enter" || event.key === " ")) {
