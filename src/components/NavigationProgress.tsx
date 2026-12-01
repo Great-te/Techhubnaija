@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { startTabSpinner, stopTabSpinner } from "@/lib/tabSpinner";
 import { useLocation } from "react-router-dom";
 
 export default function NavigationProgress() {
@@ -6,6 +7,7 @@ export default function NavigationProgress() {
   const [active, setActive] = useState(false);
   const timerRef = useRef<number | undefined>(undefined);
   const previousLocationKey = useRef(location.key);
+  const faviconTimerRef = useRef<number | undefined>(undefined);
 
   const finishProgress = useCallback(() => {
     if (timerRef.current !== undefined) {
@@ -42,15 +44,33 @@ export default function NavigationProgress() {
   }, [activateProgress, finishProgress]);
 
   useEffect(() => {
-    const handlePointerDown = () => activateProgress(650);
+    const handlePointerDown = () => {
+      activateProgress(650);
+      startTabSpinner();
+      if (faviconTimerRef.current !== undefined) window.clearTimeout(faviconTimerRef.current);
+      faviconTimerRef.current = window.setTimeout(() => {
+        stopTabSpinner();
+        faviconTimerRef.current = undefined;
+      }, 900);
+    };
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (!event.repeat && (event.key === "Enter" || event.key === " ")) activateProgress(650);
+      if (!event.repeat && (event.key === "Enter" || event.key === " ")) {
+        activateProgress(650);
+        startTabSpinner();
+        if (faviconTimerRef.current !== undefined) window.clearTimeout(faviconTimerRef.current);
+        faviconTimerRef.current = window.setTimeout(() => {
+          stopTabSpinner();
+          faviconTimerRef.current = undefined;
+        }, 900);
+      }
     };
     document.addEventListener("pointerdown", handlePointerDown, true);
     document.addEventListener("keydown", handleKeyDown, true);
     return () => {
       document.removeEventListener("pointerdown", handlePointerDown, true);
       document.removeEventListener("keydown", handleKeyDown, true);
+      if (faviconTimerRef.current !== undefined) window.clearTimeout(faviconTimerRef.current);
+      stopTabSpinner();
     };
   }, [activateProgress]);
 
@@ -58,7 +78,7 @@ export default function NavigationProgress() {
     if (timerRef.current !== undefined) window.clearTimeout(timerRef.current);
   }, []);
 
-  // Keep the slim colored progress line on the page. The header chip logo is animated separately.
+  // Keep the slim colored progress line on the page and animate the browser-tab favicon on interaction.
   return (
     <div className={`navigation-progress-track ${active ? "is-active" : ""}`} aria-hidden="true">
       <span className="navigation-progress-bar" />
