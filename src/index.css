@@ -141,3 +141,9 @@ button:active, [role="button"]:active { transform: translateY(1px); }
 @keyframes techhub-spinner { to { transform: rotate(360deg); } }
 .navigation-progress-spinner { animation-play-state: paused; }
 .navigation-progress-spinner.is-active { animation-play-state: running; }
+
+
+/* Spin the existing TechHub Naija chip logo after every page click. */
+[data-techhub-logo].techhub-logo-spin { animation: techhub-logo-spin 700ms ease-out both; transform-origin: center; }
+@keyframes techhub-logo-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { [data-techhub-logo].techhub-logo-spin { animation-duration: 1ms; } }
