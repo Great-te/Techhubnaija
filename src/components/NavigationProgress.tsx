@@ -62,12 +62,6 @@ export default function NavigationProgress() {
     stopTabSpinner();
   }, []);
 
-  return (
-    <>
-      <div className={`navigation-progress-track ${active ? "is-active" : ""}`} aria-hidden="true">
-        <span className="navigation-progress-bar" />
-      </div>
-      <div className={`navigation-progress-spinner ${active ? "is-active" : ""}`} aria-hidden="true" />
-    </>
-  );
+  // Loading feedback is shown only in the browser-tab favicon, never over the page.
+  return null;
 }
