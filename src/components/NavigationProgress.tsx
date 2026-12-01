@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { startTabSpinner, stopTabSpinner } from "@/lib/tabSpinner";
 
 export default function NavigationProgress() {
   const location = useLocation();
@@ -14,12 +13,10 @@ export default function NavigationProgress() {
       timerRef.current = undefined;
     }
     setActive(false);
-    stopTabSpinner();
   }, []);
 
   const activateProgress = useCallback((duration = 650) => {
     setActive(true);
-    startTabSpinner();
     if (timerRef.current !== undefined) window.clearTimeout(timerRef.current);
     timerRef.current = window.setTimeout(finishProgress, duration);
   }, [finishProgress]);
@@ -59,10 +56,9 @@ export default function NavigationProgress() {
 
   useEffect(() => () => {
     if (timerRef.current !== undefined) window.clearTimeout(timerRef.current);
-    stopTabSpinner();
   }, []);
 
-  // Keep the slim colored progress line on the page; the rotating icon stays in the browser tab.
+  // Keep the slim colored progress line on the page. The header chip logo is animated separately.
   return (
     <div className={`navigation-progress-track ${active ? "is-active" : ""}`} aria-hidden="true">
       <span className="navigation-progress-bar" />
