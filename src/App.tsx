@@ -18,6 +18,7 @@ import ResetPassword from "./pages/ResetPassword";
 import Cookies from "./pages/Cookies";
 import NotFound from "./pages/NotFound";
 import NavigationProgress from "./components/NavigationProgress";
+import ChatWidget from "./components/ChatWidget";
 import { useEffect } from "react";
 
 const queryClient = new QueryClient();
@@ -46,6 +47,7 @@ const App = () => {
           <Sonner />
           <BrowserRouter>
             <NavigationProgress />
+            <ChatWidget />
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/admin" element={<AdminDashboard />} />
