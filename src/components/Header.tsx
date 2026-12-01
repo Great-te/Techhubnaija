@@ -63,7 +63,7 @@ const Header = () => {
       <div className="container mx-auto px-4 py-3">
         <div className="flex items-center justify-between gap-3">
           <Link to="/" className="flex shrink-0 items-center gap-2">
-            <img src="/favicon.svg" alt="TechHub Naija Logo" className="h-8 w-8" />
+            <img src="/favicon.svg" alt="TechHub Naija Logo" data-techhub-logo className="h-8 w-8" />
             <span className="text-lg font-bold text-foreground sm:text-xl">TechHub Naija</span>
           </Link>
           <div className="mx-2 hidden max-w-2xl flex-1 md:block">
